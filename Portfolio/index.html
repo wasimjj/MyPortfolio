@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wasim Bashir — Game Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">WB<span class="accent">.</span></div>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="hero__content">
+      <p class="hero__label">Senior Game Developer</p>
+      <h1 class="hero__name">Wasim<br><span class="accent">Bashir</span></h1>
+      <p class="hero__tagline">10+ years crafting multiplayer worlds in<br><strong>Unreal Engine</strong> &amp; <strong>Unity3D</strong></p>
+      <div class="hero__cta">
+        <a href="#projects" class="btn btn--primary">View Projects</a>
+        <a href="#contact" class="btn btn--ghost">Get In Touch</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num">10+</span><span class="stat__label">Years Exp.</span></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span class="stat__num">6</span><span class="stat__label">Studios</span></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span class="stat__num">UE5</span><span class="stat__label">Expert</span></div>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__tag">01 / About</p>
+        <h2 class="section__title">Building Games <span class="accent">That Scale</span></h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__text">
+          <p>I'm a Senior Game Developer with over a decade of hands-on experience shipping multiplayer titles in Unreal Engine and Unity3D. My core focus is building robust networked gameplay — from client-server architectures and replication frameworks to high-performance C++ systems.</p>
+          <p>I've worked across studios in Pakistan, the UAE, and France, contributing to everything from battle royale shooters to fitness cycling apps — always with an eye on performance, scalability, and clean architecture.</p>
+          <p>I lead code reviews, design database architectures, manage AWS GameLift infrastructure, and mentor teams on Unreal best practices. Whether it's Blueprint scripting, multithreading optimization, or matchmaking systems, I deliver production-ready solutions.</p>
+          <div class="about__meta">
+            <div class="meta-item"><span class="meta-label">Location</span><span>Suresnes, France</span></div>
+            <div class="meta-item"><span class="meta-label">Engine Focus</span><span>Unreal Engine 4/5</span></div>
+            <div class="meta-item"><span class="meta-label">Languages</span><span>C++, C#, Blueprints</span></div>
+            <div class="meta-item"><span class="meta-label">Email</span><span><a href="mailto:wbashir8@gmail.com">wbashir8@gmail.com</a></span></div>
+          </div>
+        </div>
+        <div class="about__visual">
+          <div class="about__card">
+            <div class="about__card-inner">
+              <div class="icon-grid">
+                <div class="icon-item ue"><span>UE</span><small>Unreal Engine</small></div>
+                <div class="icon-item unity"><span>U3D</span><small>Unity 3D</small></div>
+                <div class="icon-item cpp"><span>C++</span><small>Systems</small></div>
+                <div class="icon-item net"><span>NET</span><small>Multiplayer</small></div>
+                <div class="icon-item aws"><span>AWS</span><small>GameLift</small></div>
+                <div class="icon-item db"><span>DB</span><small>MongoDB</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__tag">02 / Skills</p>
+        <h2 class="section__title">Technical <span class="accent">Arsenal</span></h2>
+      </div>
+      <div class="skills__grid">
+
+        <div class="skill-card">
+          <div class="skill-card__icon">&#9651;</div>
+          <h3>Unreal Engine</h3>
+          <ul>
+            <li>Gameplay Framework &amp; C++ Architecture</li>
+            <li>Replication &amp; Networking (RPC, NetCue)</li>
+            <li>Multithreading &amp; Performance Optimization</li>
+            <li>Blueprint Scripting &amp; Visual Scripting</li>
+            <li>GASP (Game Animation Sample Project)</li>
+            <li>AI Behaviour Trees &amp; Blackboards</li>
+            <li>Environmental Query System (EQS)</li>
+            <li>AWS GameLift Integration</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">&#9670;</div>
+          <h3>Unity 3D</h3>
+          <ul>
+            <li>C# Gameplay Systems</li>
+            <li>Zenject (Dependency Injection)</li>
+            <li>UniRx (Reactive Programming)</li>
+            <li>Editor Tooling &amp; Automation</li>
+            <li>Mobile Optimization (iOS &amp; Android)</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">&#9632;</div>
+          <h3>Multiplayer &amp; Backend</h3>
+          <ul>
+            <li>Client-Server Architecture</li>
+            <li>Peer-to-Peer &amp; Dedicated Server Models</li>
+            <li>AWS / GameLift / Matchmaking</li>
+            <li>MongoDB &amp; MySQL</li>
+            <li>REST API &amp; JSON Data Flows</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">&#9711;</div>
+          <h3>Engineering &amp; Process</h3>
+          <ul>
+            <li>OOP / SOLID Design Principles</li>
+            <li>Design Patterns</li>
+            <li>Code Review &amp; Mentoring</li>
+            <li>Perforce, Git, TFS</li>
+            <li>Visual Studio, Rider, XCode</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">&#9670;</div>
+          <h3>AI-Assisted Development</h3>
+          <ul>
+            <li>Claude (Anthropic) — architecture &amp; code review</li>
+            <li>GitHub Copilot — in-editor code completion</li>
+            <li>ChatGPT — research &amp; rapid prototyping</li>
+            <li>Microsoft Codex — code generation</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">&#9679;</div>
+          <h3>XR &amp; Immersive Tech</h3>
+          <ul>
+            <li>VR / AR / MR development in Unreal Engine</li>
+            <li>Spatial computing &amp; virtual environments</li>
+            <li>360° immersive experience pipelines</li>
+            <li>Virtual production workflows</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__tag">03 / Experience</p>
+        <h2 class="section__title">Career <span class="accent">Timeline</span></h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__date">Jan 2024 – Oct 2024</div>
+          <div class="timeline__card">
+            <div class="timeline__company">iBLOXX Studios DMCC <span class="timeline__location">Dubai, UAE</span></div>
+            <div class="timeline__role">Senior Unity3D &amp; Unreal Engine 4 Game Developer</div>
+            <p>Led development on StrayShot — a Battle Royale third-person shooter. Owned multiplayer systems, inventory, weapon abilities, AWS GameLift infrastructure, and DLC level pipelines.</p>
+            <div class="timeline__tags"><span>Unreal Engine 4</span><span>Unity3D</span><span>C++</span><span>AWS GameLift</span></div>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__date">Apr 2023 – Present</div>
+          <div class="timeline__card">
+            <div class="timeline__company"><a href="https://xctuality.com/" target="_blank" rel="noopener">Xctuality</a> <span class="timeline__location">Singapore (Remote)</span></div>
+            <div class="timeline__role">Senior Unreal Engine Developer</div>
+            <p>Working with this immersive technology company on spatial computing and XR experiences built in Unreal Engine. Delivering virtual environments, interactive real-time simulations, and VR/AR solutions for enterprise and consumer platforms.</p>
+            <div class="timeline__tags"><span>Unreal Engine</span><span>XR / VR / AR</span><span>C++</span><span>Spatial Computing</span><span>GASP</span></div>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__date">Apr 2020 – Jan 2024</div>
+          <div class="timeline__card">
+            <div class="timeline__company">Mauqah Tech LLC (MyWhoosh) <span class="timeline__location">Paris, France</span></div>
+            <div class="timeline__role">Senior Unreal Engine 4 Game Developer</div>
+            <p>Core developer on MyWhoosh, an indoor cycling multiplayer platform. Led the migration from Peer-to-Peer to a dedicated server model. Implemented localization architecture and full game-server data flows.</p>
+            <div class="timeline__tags"><span>Unreal Engine 4</span><span>Networking</span><span>Localization</span><span>C++</span></div>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__date">Nov 2017 – Nov 2019</div>
+          <div class="timeline__card">
+            <div class="timeline__company">Nybble Tech <span class="timeline__location">Karachi, Pakistan</span></div>
+            <div class="timeline__role">Senior Unity3D Game Developer</div>
+            <p>Shipped multiple mobile titles including Idle Food Truck Tycoon and Wiz Khalifa's Weed Farm. Built Unity editor tooling, handled event pipelines, and maintained cross-platform (iOS/Android) performance.</p>
+            <div class="timeline__tags"><span>Unity3D</span><span>C#</span><span>Mobile</span><span>Editor Tools</span></div>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__date">Dec 2015 – Nov 2017</div>
+          <div class="timeline__card">
+            <div class="timeline__company">Black Sprite (T.L) <span class="timeline__location">Lahore, Pakistan</span></div>
+            <div class="timeline__role">Game Developer</div>
+            <p>Developed game features across multiple projects, translating design specifications into functional gameplay systems.</p>
+            <div class="timeline__tags"><span>Unity3D</span><span>C#</span><span>Game Design</span></div>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__marker"></div>
+          <div class="timeline__date">Jul 2012 – Nov 2015</div>
+          <div class="timeline__card">
+            <div class="timeline__company">Reve Apps <span class="timeline__location">Lahore, Pakistan</span></div>
+            <div class="timeline__role">Unity3D Game Developer</div>
+            <p>Started professional career building Unity3D games, developing core competencies in gameplay systems and mobile development.</p>
+            <div class="timeline__tags"><span>Unity3D</span><span>C#</span><span>Mobile</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__tag">04 / Projects</p>
+        <h2 class="section__title">Featured <span class="accent">Work</span></h2>
+      </div>
+      <div class="projects__grid">
+
+        <div class="project-card project-card--featured">
+          <div class="project-card__media">
+            <img src="https://ml.globenewswire.com/Resource/Download/1581a7f7-ae0f-4722-ac2c-b72e087e4834"
+                 alt="Xctualyfe metaverse virtual environment"
+                 onerror="this.src='https://ml.globenewswire.com/Resource/Download/5abafc7c-2c7d-4edf-88ab-8067bf5e0308'; this.onerror=null;" />
+            <div class="project-card__media-overlay">
+              <a href="https://xctuality.com/" target="_blank" rel="noopener" class="media-btn">Visit Site</a>
+            </div>
+          </div>
+          <div class="project-card__badge">XR / Metaverse</div>
+          <div class="project-card__content">
+            <h3>Xctualyfe — Metaverse Platform</h3>
+            <p class="project-card__studio">Xctuality · Unreal Engine 5 · Singapore</p>
+            <p>Singapore's first home-grown metaverse platform — a social spatial computing experience featuring recreated local landmarks, gamified virtual spaces, obstacle courses, and phygital (physical-digital) commerce integrations. Contributed real-time interactive environments, AI behaviour systems, and multiplayer virtual worlds.</p>
+            <ul class="project-card__highlights">
+              <li>Virtual social spaces with up to 20 concurrent users</li>
+              <li>AI behaviour trees for in-world NPC interactions</li>
+              <li>360° immersive virtual tour experiences</li>
+              <li>Phygital integration — virtual coins linked to real-world vending</li>
+              <li>Events: National Day Parade 2022, NXT Virtual Music Festival</li>
+            </ul>
+            <div class="project-card__tags">
+              <span>UE5</span><span>C++</span><span>XR/VR</span><span>AI Behaviour Trees</span><span>EQS</span><span>GASP</span>
+            </div>
+            <div class="project-card__links">
+              <a href="https://xctuality.com/" target="_blank" rel="noopener">Official Site</a>
+              <a href="https://cyberlabyrinth.xctuality.com/" target="_blank" rel="noopener">Cyber Labyrinth Demo</a>
+              <a href="https://ssf20-nxt.xctuality.com/" target="_blank" rel="noopener">NXT Music Festival</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card project-card--featured">
+          <div class="project-card__media">
+            <img src="https://images.newsfilecorp.com/files/10054/197254_594e45cd241ccbf5_002full.jpg"
+                 alt="StrayShot gameplay screenshot"
+                 onerror="this.src='https://img2.tapimg.net/post/images/FrS9qvV6cefwWSqVCJRRVFMgX6iO.png'; this.onerror=null;" />
+            <div class="project-card__media-overlay">
+              <a href="https://www.strayshot.game/" target="_blank" rel="noopener" class="media-btn">Visit Site</a>
+            </div>
+          </div>
+          <div class="project-card__badge">Battle Royale</div>
+          <div class="project-card__content">
+            <h3>StrayShot: League of Survivors</h3>
+            <p class="project-card__studio">iBLOXX Studios · Unreal Engine 4</p>
+            <p>A third-person Battle Royale shooter with high-quality graphics and squad/solo play. Developed core multiplayer, inventory, weapon ability systems, AWS GameLift server infrastructure, and DLC pipelines.</p>
+            <ul class="project-card__highlights">
+              <li>Battle Royale &amp; TDM multiplayer modes</li>
+              <li>Scalable inventory &amp; loadout system</li>
+              <li>Grenade &amp; projectile ability framework</li>
+              <li>AWS GameLift matchmaking &amp; hosting</li>
+            </ul>
+            <div class="project-card__tags">
+              <span>C++</span><span>Blueprints</span><span>Replication</span><span>GameLift</span><span>MongoDB</span>
+            </div>
+            <div class="project-card__links">
+              <a href="https://www.strayshot.game/" target="_blank" rel="noopener">Official Site</a>
+              <a href="https://play.strayshot.game/" target="_blank" rel="noopener">Download</a>
+              <a href="https://play.google.com/store/apps/details?id=com.IbloxxStudios.StrayShot" target="_blank" rel="noopener">Google Play</a>
+              <a href="https://store.epicgames.com/en-US/p/strayshot-2ad9a8" target="_blank" rel="noopener">Epic Games</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card project-card--featured">
+          <div class="project-card__media project-card__media--video">
+            <a href="https://www.youtube.com/watch?v=4v4fT6LSoLI" target="_blank" rel="noopener" aria-label="Watch MyWhoosh on YouTube">
+              <img src="https://img.youtube.com/vi/4v4fT6LSoLI/maxresdefault.jpg"
+                   alt="MyWhoosh gameplay video thumbnail" />
+              <div class="play-btn" aria-hidden="true">
+                <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C0 13.05 0 24 0 24s0 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C68 34.95 68 24 68 24s0-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+              </div>
+            </a>
+          </div>
+          <div class="project-card__badge">Sports / Fitness</div>
+          <div class="project-card__content">
+            <h3>MyWhoosh</h3>
+            <p class="project-card__studio">Mauqah Tech LLC · Unreal Engine 4</p>
+            <p>A free-to-play indoor cycling multiplayer app with online events, virtual environments, and professional cyclist competitions. Available on iOS and Android.</p>
+            <ul class="project-card__highlights">
+              <li>P2P → dedicated server migration lead</li>
+              <li>Full game-server state &amp; data flow</li>
+              <li>Dynamic localization architecture</li>
+              <li>Performance bottleneck resolution</li>
+            </ul>
+            <div class="project-card__tags">
+              <span>UE4</span><span>Networking</span><span>C++</span><span>Localization</span><span>iOS/Android</span>
+            </div>
+            <div class="project-card__links">
+              <a href="https://apps.apple.com/us/app/mywhoosh-indoor-cycling-app/id1498889644" target="_blank" rel="noopener">App Store</a>
+              <a href="https://apps.microsoft.com/detail/9ndh0f2vhzx2" target="_blank" rel="noopener">Microsoft Store</a>
+              <a href="https://mywhoosh.com/" target="_blank" rel="noopener">Official Site</a>
+              <a href="https://www.youtube.com/watch?v=4v4fT6LSoLI" target="_blank" rel="noopener">Watch Trailer</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card__media">
+            <img src="https://img.tapimg.net/market/images/7321759605ce9fa6dcf7a52a8050261f.jpg"
+                 alt="Idle Food Truck Tycoon screenshot" />
+            <div class="project-card__media-overlay">
+              <a href="https://apps.apple.com/us/app/idle-food-truck-tycoon/id1457684105" target="_blank" rel="noopener" class="media-btn">App Store</a>
+            </div>
+          </div>
+          <div class="project-card__badge">Mobile / Idle</div>
+          <div class="project-card__content">
+            <h3>Idle Food Truck Tycoon</h3>
+            <p class="project-card__studio">Nybble Tech · Unity3D</p>
+            <p>Build a food truck empire — idle management game with idle profits, upgrades, food tournaments, and social features.</p>
+            <div class="project-card__tags">
+              <span>Unity3D</span><span>C#</span><span>Mobile</span><span>iOS</span><span>Android</span>
+            </div>
+            <div class="project-card__links">
+              <a href="https://apps.apple.com/us/app/idle-food-truck-tycoon/id1457684105" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.metamoki.bigwolf.foodtruck" target="_blank" rel="noopener">Google Play</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card__media">
+            <img src="https://img.utdstc.com/screen/0ee/a24/0eea249593495169d18bca08967c5f4a6c1c79089523e4f8dea02083b88260aa"
+                 alt="Wiz Khalifa's Weed Farm screenshot" />
+            <div class="project-card__media-overlay">
+              <a href="https://play.google.com/store/apps/details?id=com.wiz.weed.game&hl=en" target="_blank" rel="noopener" class="media-btn">Google Play</a>
+            </div>
+          </div>
+          <div class="project-card__badge">Mobile / Idle</div>
+          <div class="project-card__content">
+            <h3>Wiz Khalifa's Weed Farm</h3>
+            <p class="project-card__studio">Nybble Tech · Unity3D</p>
+            <p>Idle farming game in collaboration with Wiz Khalifa. Developed event systems, Unity editor tools for designers, and new feature pipelines.</p>
+            <div class="project-card__tags">
+              <span>Unity3D</span><span>C#</span><span>Editor Tools</span><span>Mobile</span>
+            </div>
+            <div class="project-card__links">
+              <a href="https://play.google.com/store/apps/details?id=com.wiz.weed.game&hl=en" target="_blank" rel="noopener">Google Play</a>
+              <a href="https://apps.apple.com/us/app/wiz-khalifas-weed-farm/id1207493846" target="_blank" rel="noopener">App Store</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__tag">05 / Contact</p>
+        <h2 class="section__title">Let's <span class="accent">Build Together</span></h2>
+      </div>
+      <div class="contact__grid">
+        <div class="contact__text">
+          <p>Currently open to senior game developer roles, technical lead positions, and interesting multiplayer projects. Whether you're building the next big shooter or a complex networked simulation — let's talk.</p>
+          <div class="contact__links">
+            <a href="mailto:wbashir8@gmail.com" class="contact__link">
+              <span class="contact__link-icon">&#9993;</span>
+              <span>wbashir8@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/wasimbashir" target="_blank" rel="noopener" class="contact__link">
+              <span class="contact__link-icon">in</span>
+              <span>linkedin.com/in/wasimbashir</span>
+            </a>
+            <a href="tel:+33621230686" class="contact__link">
+              <span class="contact__link-icon">&#9742;</span>
+              <span>+33 6 21 23 06 86</span>
+            </a>
+          </div>
+        </div>
+        <div class="contact__cta-box">
+          <p>Ready to discuss your next project?</p>
+          <a href="mailto:wbashir8@gmail.com" class="btn btn--primary btn--large">Send a Message</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">WB<span class="accent">.</span></div>
+        <p class="footer__copy">&copy; 2026 Wasim Bashir. All rights reserved.</p>
+        <p class="footer__built">Built with passion for great games.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
