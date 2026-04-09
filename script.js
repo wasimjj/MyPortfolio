@@ -55,7 +55,9 @@ class Particle {
   draw() {
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(245, 158, 11, ${this.opacity})`;
+    const colors = ['255,0,128', '0,255,255', '191,0,255'];
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    ctx.fillStyle = `rgba(${c}, ${this.opacity})`;
     ctx.fill();
   }
 }
@@ -80,7 +82,7 @@ function drawConnections() {
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(245, 158, 11, ${alpha})`;
+        ctx.strokeStyle = `rgba(255, 0, 128, ${alpha})`;
         ctx.lineWidth = 0.5;
         ctx.stroke();
       }
