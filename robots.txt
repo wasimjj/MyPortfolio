@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wasimjj.github.io/MyPortfolio/sitemap.xml

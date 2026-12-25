@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time voice agent | Wasim Bashir</title>
+<meta name="description" content="A voice agent that listens, recognises the request, answers or takes a booking, and passes complaints straight to a person.">
+<link rel="canonical" href="https://wasimjj.github.io/MyPortfolio/work/voice.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Real-time voice agent | Wasim Bashir">
+<meta property="og:description" content="A voice agent that listens, recognises the request, answers or takes a booking, and passes complaints straight to a person.">
+<meta property="og:url" content="https://wasimjj.github.io/MyPortfolio/work/voice.html">
+<meta property="og:image" content="https://wasimjj.github.io/MyPortfolio/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080a12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101321'/><path d='M5 9l6 14 5-11 5 11 6-14' fill='none' stroke='%239d86ff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../site.js" defer></script>
+<script type="module" src="../demos.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="w">
+  <a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l7 16 6-13 6 13 7-16"/><circle cx="16" cy="11" r="3"/></svg><span>Wasim Bashir</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main"><a href="../index.html">Home</a><a href="../index.html#services">Services</a><a href="../index.html#solutions">Solutions</a><a href="../index.html#work">Our Work</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn small" href="../contact.html">Discuss Your Project</a></nav>
+</div></header>
+<main id="main">
+<section class="phead"><div class="w"><p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#work">Our Work</a> / <span aria-current="page">Real-time voice agent</span></p><span class="status proto">Browser prototype</span><h1>Real-time voice agent</h1><p class="lead">Every caller gets a reply, a booking or a person.</p><dl class="meta"><div><dt>Industry</dt><dd>Home services (sample company)</dd></div><div><dt>Project type</dt><dd>Browser prototype, not client work</dd></div></dl></div></section>
+<section><div class="w two"><div><h2>The business problem</h2><p>Calls arrive when nobody can answer. Simple questions block the line for people with urgent problems.</p></div><div><h2>Our approach</h2><p>A voice agent that listens, recognises the request, answers or takes a booking, and passes complaints straight to a person.</p></div></div></section>
+<section class="tint" id="demo"><div class="w"><h2>Talk to it</h2><div class="demo" id="demo-voice"><div class="call"><ol class="chat" aria-live="polite"><li class="bot">Harbour Heating, how can I help?</li></ol><form class="say"><label for="say">Your sentence</label><div class="row"><input id="say" maxlength="200" autocomplete="off" required><button class="btn">Send</button><button class="btn ghost mic" type="button" hidden>Speak</button></div></form><div class="tries"><button type="button">How much is a boiler service?</button><button type="button">Can someone visit on Friday?</button><button type="button">I want to complain</button><button type="button">Do you sell bicycles?</button></div><label class="check"><input type="checkbox" class="aloud"> Read replies aloud</label></div><div class="trace"><h3>What the agent did</h3><dl><div><dt>Recognised as</dt><dd class="t-intent">Waiting</dd></div><div><dt>Action</dt><dd class="t-action">None yet</dd></div></dl></div></div><p class="fine">This prototype uses rules and word matching, not a language model, and has no phone line. If you press Speak, your browser may send the sound to its maker for speech recognition. Typing stays on your device.</p></div></section>
+<section><div class="w"><h2>How the system is built</h2>
+<ol class="arch"><li><b>Caller</b><span>Speaks</span></li><li><b>Speech to text</b><span>Turns sound into words</span></li><li class="fork"><b>Intent</b><span>Question, booking or complaint</span><em><b>Complaint or doubt</b>Person takes over, with the history</em></li><li><b>Action</b><span>Looks up or takes a request</span></li><li><b>Text to speech</b><span>Speaks the reply</span></li></ol></div></section>
+<section class="tint"><div class="w two"><div><h2>What it does</h2><ul class="ticks"><li>Speech input in browsers that support it, typing everywhere</li><li>Answers only from the sample company’s content</li><li>Asks for a missing day before it saves a booking</li><li>Recognises complaints and stops trying to solve them</li></ul></div><div><h2>Technology</h2><dl class="techs"><div><dt>JavaScript</dt><dd>conversation logic</dd></div><div><dt>Web Speech API</dt><dd>listening and speaking in the browser</dd></div><div><dt>Planned for calls</dt><dd>WebSockets, a speech service, a language model and a phone provider</dd></div></dl></div></div></section>
+<section><div class="w two"><div><h2>Verified outcome</h2><p>The conversation rules pass automated tests for answers, bookings, handover and unknown questions. There are no call results, because it has not handled real calls.</p></div><div><h2>What comes next</h2><p>Before business use: phone connection, a language model for free wording, interruption handling and tests with real callers.</p></div></div>
+<div class="w"><p class="actions"><a class="btn" href="../contact.html?about=Real-time%20voice%20agent">Build Something Similar</a><a class="btn ghost" href="workflow.html">Next: Intelligent workflow automation</a></p></div></section>
+</main>
+<footer class="foot"><div class="w">
+  <div class="fbrand"><a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l7 16 6-13 6 13 7-16"/><circle cx="16" cy="11" r="3"/></svg><span>Wasim Bashir</span></a><p>AI engineering, automation, data and custom software for businesses. Based in France, working remotely.</p></div>
+  <nav aria-label="Services"><h2>Services</h2><a href="../services/ai-agents-automation.html">AI Agents & Intelligent Automation</a><a href="../services/voice-conversational.html">AI Voice & Conversational Systems</a><a href="../services/custom-ai-software.html">Custom AI Software Development</a><a href="../services/data-engineering.html">Data Engineering & Analytics</a><a href="../services/computer-vision.html">Computer Vision & AI Recognition</a><a href="../services/saas-backend.html">SaaS & Backend Engineering</a></nav>
+  <nav aria-label="Our work"><h2>Our work</h2><a href="../work/support.html">AI customer support automation</a><a href="../work/voice.html">Real-time voice agent</a><a href="../work/workflow.html">Intelligent workflow automation</a><a href="../work/knowledge.html">AI knowledge assistant</a><a href="../work/data.html">Data intelligence platform</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="../index.html#solutions">Solutions</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="https://www.linkedin.com/in/wasimbashir">LinkedIn</a><a href="https://github.com/wasimjj">GitHub</a><a href="https://www.youtube.com/@DGS_Games">YouTube</a><a href="../privacy.html">Privacy Policy</a></nav>
+  <p class="copy">© 2026 Wasim Bashir</p>
+</div></footer>
+</body>
+</html>
