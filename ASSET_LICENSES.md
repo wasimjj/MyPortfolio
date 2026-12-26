@@ -7,6 +7,6 @@ Checked on 2026-12-25. The site uses no stock footage or stock photographs.
 | `img/` | Screenshots of our own projects and of this site | Own work |
 | `media/answer.*`, `media/handover.*` | Recordings of the website assistant demo | Own work |
 | `media/support*`, `media/automation*`, `media/data*`, `media/custom*` | Own product films: demo recordings, music generated with own script, synthetic narrator made with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | Own work; VoxCPM2 is Apache 2.0 and asks for AI-generated content to be labelled |
-| `media/showreel.*` | Own showreel: 3D scenes made in Blender with own code, recordings of our own software, music generated with own script, synthetic narrator made with VoxCPM2 | Own work; VoxCPM2 is Apache 2.0. Titles use Bodoni MT, which comes with Microsoft Office (licence not checked) |
+| `media/showreel.*` | Own showreel: 3D scenes made in Blender with own code, recordings of our own software, music generated with own script, synthetic narrator made with VoxCPM2 | Own work; VoxCPM2 is Apache 2.0. Titles use Bodoni Moda, SIL Open Font License |
 | `media/burger-ad.*`, `media/restaurant-ad.*` | Own sample adverts for an invented brand. Pictures: FLUX 3 Image Klein. Movement: Wan 2.2. Sound: generated with own script | Wan 2.2 is Apache 2.0. FLUX 3 Image Klein is reported free for commercial use below $5 million yearly revenue (checked 2026-12-26 in press reports, not in the licence text) |
 | `fonts/geist.woff2` | Geist | SIL Open Font License, `fonts/LICENSE.txt` |
