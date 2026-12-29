@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, PROBLEMS, SERVICES, WORK, MORE, STEPS, WHY, QUOTES } from './src/content.mjs';
 import { CASES } from './src/lab.mjs';
 import { SOLUTIONS, RANGE } from './src/solutions.mjs';
-import { homeBody, netcode, orchestra, card } from './src/home.mjs';
+import { homeBody, netcode, orchestra, card, stack, editor, viewport } from './src/home.mjs';
 
 const ICONS = {
   agent: '<circle cx="24" cy="24" r="7"/><path d="M24 4v13M24 31v13M4 24h13M31 24h13"/><circle cx="24" cy="4" r="2.5"/><circle cx="44" cy="24" r="2.5"/><circle cx="24" cy="44" r="2.5"/><circle cx="4" cy="24" r="2.5"/>',
@@ -56,7 +56,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <header class="nav"><div class="w">
   <a class="logo" href="${home}">${logo}<span>${SITE.name}</span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-  <nav id="links" aria-label="Main"><a href="${r}solutions.html">Solutions</a><a href="${home}#orchestration">AI teams</a><a href="${home}#technology">Technology</a><a href="${r}services.html">Services</a><a href="${r}projects.html">Reference work</a><a href="${r}about.html">About</a><a class="btn small" href="${r}contact.html">Discuss a project</a></nav>
+  <nav id="links" aria-label="Main"><a href="${r}solutions.html">Solutions</a><a href="${r}projects.html">Reference work</a><a href="${r}services.html">Services</a><a href="${r}technology.html">Technology</a><a href="${r}about.html">About</a><a class="btn small" href="${r}contact.html">Discuss a project</a></nav>
 </div></header>
 <main id="main">
 ${body.replaceAll('{r}', r)}
@@ -65,7 +65,7 @@ ${body.replaceAll('{r}', r)}
   <div class="fbrand"><a class="logo" href="${home}">${logo}<span>${SITE.name}</span></a><p>AI engineering, automation, data and custom software for businesses. Based in France, working remotely.</p></div>
   <nav aria-label="Solutions"><h2>Solutions</h2>${SOLUTIONS.map((s) => `<a href="${r}solutions/${s.id}.html">${s.title}</a>`).join('')}</nav>
   <nav aria-label="Services"><h2>Services</h2>${SERVICES.map((s) => `<a href="${r}services/${s.id}.html">${s.title}</a>`).join('')}</nav>
-  <nav aria-label="Company"><h2>Company</h2><a href="${r}projects.html">Reference work</a><a href="${r}videos.html">Videos</a><a href="${r}about.html">About</a><a href="${r}contact.html">Contact</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.github}">GitHub</a><a href="${SITE.youtube}">YouTube</a><a href="${r}privacy.html">Privacy Policy</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="${r}projects.html">Reference work</a><a href="${r}technology.html">Technology</a><a href="${r}videos.html">Videos</a><a href="${r}about.html">About</a><a href="${r}contact.html">Contact</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.github}">GitHub</a><a href="${SITE.youtube}">YouTube</a><a href="${r}privacy.html">Privacy Policy</a></nav>
   <p class="copy">© 2026 ${SITE.name}</p>
 </div></footer>
 ${dock}
@@ -85,11 +85,11 @@ const film = (file, img, w, h, label) => `<button class="play" type="button" dat
 
 const urls = [];
 // Old links to sections of the former home page lead to the pages that hold them now.
-const MOVED = { services: 'services.html#services', solutions: 'solutions.html', process: 'services.html#process', why: 'services.html#why', testimonials: 'about.html', videos: 'videos.html', showreel: 'videos.html#showreel', adverts: 'videos.html#adverts', 'course-ad': 'videos.html#course-ad' };
+const MOVED = { services: 'services.html#services', solutions: 'solutions.html', technology: 'technology.html', skills: 'technology.html', orchestration: 'solutions/ai-teams.html#how', lab: 'solutions/document-processing.html#try', process: 'services.html#process', why: 'services.html#why', testimonials: 'about.html', videos: 'videos.html', showreel: 'videos.html#showreel', adverts: 'videos.html#adverts', 'course-ad': 'videos.html#course-ad' };
 urls.push(layout({
-  path: 'index.html', title: 'Wasim Bashir | Custom software and AI engineering', desc: 'Custom software with AI built in: agents, automation, backend, data, web, mobile and real-time systems, connected to the tools your business already uses.',
+  path: 'index.html', title: 'Wasim Bashir | AI and software engineering for businesses', desc: 'AI-powered software built around your business: AI agents, automation, custom platforms and data, connected to the systems you already use.',
   styles: ['home.css'],
-  scripts: `\n<script>{const to=${JSON.stringify(MOVED)}[location.hash.slice(1)];if(to)location.replace(to)}</script>\n<script type="module" src="lab/home.js"></script>\n<script type="module" src="lab/orchestra.js"></script>`,
+  scripts: `\n<script>{const to=${JSON.stringify(MOVED)}[location.hash.slice(1)];if(to)location.replace(to)}</script>\n<script type="module" src="lab/home.js"></script>`,
   data: { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url, email: SITE.email, image: SITE.url + 'img/share.jpg', description: 'Custom software and AI engineering for businesses.', address: { '@type': 'PostalAddress', addressCountry: 'FR' }, founder: { '@type': 'Person', name: SITE.name }, sameAs: [SITE.linkedin, SITE.github, SITE.youtube, SITE.upwork] },
   body: homeBody({ SITE, QUOTES }),
 }));
@@ -127,19 +127,24 @@ ${close}` }));
 
 mkdirSync(new URL('solutions/', import.meta.url), { recursive: true });
 SOLUTIONS.forEach((s, i) => {
-  const next = SOLUTIONS[(i + 1) % SOLUTIONS.length], team = s.id === 'ai-teams';
-  urls.push(layout({ path: `solutions/${s.id}.html`, title: `${s.title} | ${SITE.name}`, desc: s.short, styles: ['home.css'], scripts: team ? '\n<script type="module" src="{r}lab/orchestra.js"></script>' : '',
+  const next = SOLUTIONS[(i + 1) % SOLUTIONS.length], team = s.id === 'ai-teams', docs = s.id === 'document-processing';
+  urls.push(layout({ path: `solutions/${s.id}.html`, title: `${s.title} | ${SITE.name}`, desc: s.short, styles: ['home.css'], scripts: team ? '\n<script type="module" src="{r}lab/orchestra.js"></script>' : docs ? '\n<script type="module" src="{r}lab/editor.js"></script>' : '',
     data: { '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.short, provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.url } },
     body: `<section class="phead"><div class="w"><p class="crumbs"><a href="{r}index.html">Home</a> / <a href="{r}solutions.html">Solutions</a> / <span aria-current="page">${s.title}</span></p><h1>${s.title}</h1><p class="lead">${s.lead}</p><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(s.title)}">Discuss this solution</a><a class="btn ghost" href="#shown">What we can show today</a></p></div></section>
 <section><div class="w two"><div><h2>The business problem</h2><p>${s.problem}</p></div><div><h2>What we can build</h2><p>${s.build}</p></div></div></section>
 <section class="tint" id="how"><div class="w"><h2>${team ? 'Follow a request through the system' : 'How it works'}</h2>${team ? orchestra() : `<ol class="arch">${s.flow.map(([a, b], n) => `<li${n === s.branch[0] ? ' class="fork"' : ''}><b>${a}</b><span>${b}</span>${n === s.branch[0] ? `<em><b>${s.branch[1]}</b>${s.branch[2]}</em>` : ''}</li>`).join('')}</ol>`}</div></section>
-<section><div class="w"><h2>System architecture</h2><p>Typical parts. The final design depends on your systems, data and rules.</p><ol class="layers">${s.layers.map(([name, parts]) => `<li><h3>${name}</h3><ul>${li(parts)}</ul></li>`).join('')}</ol></div></section>
+${docs ? `<section id="try"><div class="w"><h2>Decide when a person has to look</h2>${editor()}</div></section>` : ''}<section><div class="w"><h2>System architecture</h2><p>Typical parts. The final design depends on your systems, data and rules.</p><ol class="layers">${s.layers.map(([name, parts]) => `<li><h3>${name}</h3><ul>${li(parts)}</ul></li>`).join('')}</ol></div></section>
 <section class="tint"><div class="w"><h2>Engineering decisions that matter</h2><dl class="uses">${s.decisions.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section><div class="w two"><div><h2>What it can do</h2><ul class="ticks">${li(s.can)}</ul></div><div><h2>What it can bring</h2><ul class="ticks">${li(s.value)}</ul><h3 class="opt">Possible technology</h3><ul class="chips">${li(s.stack)}</ul></div></div></section>
 <section class="tint"><div class="w"><h2>Adapted to different businesses</h2><dl class="uses">${s.fits.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section id="shown"><div class="w two mid"><div><h2>What we can show today</h2><p>${s.shown.text}</p><ul class="shown">${s.shown.links.map(([name, href]) => `<li><a href="{r}${href}">${name}</a></li>`).join('')}</ul></div>${s.shown.img ? `<figure class="shot"><img src="{r}img/${s.shown.img[0]}" width="${s.shown.img[1]}" height="${s.shown.img[2]}" loading="lazy" alt="${s.shown.img[3]}"><figcaption>One task in our own workspace, from request to approval.</figcaption></figure>` : `<div class="honest"><h3>Private work</h3><p>Some of our work is private and does not appear here. We can discuss the approach in a call without sharing anybody’s confidential details.</p></div>`}</div>
 <div class="w"><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(s.title)}">Talk about your version</a><a class="btn ghost" href="${next.id}.html">Next: ${next.title}</a></p></div></section>` }));
 });
+
+urls.push(layout({ path: 'technology.html', title: `Technology | ${SITE.name}`, desc: 'Languages, AI, backend, data, infrastructure and frontend technology we use, and where you can see it.', styles: ['home.css'],
+  body: `${head('Technology', 'An AI model is one part. The interface, rules, data, access and hosting around it decide whether it is useful in a business.')}
+<section><div class="w">${stack()}</div></section>
+${close}` }));
 
 urls.push(layout({ path: 'projects.html', title: `Reference work | ${SITE.name}`, desc: 'Systems, demos and prototypes that we can show openly. Each one says what it is and what it cannot do.',
   body: `${head('Reference work', 'Small, open examples of parts we build into larger systems. Each one says what it is: a system in use, a demo or a browser prototype. Private work is not shown.')}
@@ -177,10 +182,10 @@ ${close}` }));
 }
 
 for (const c of CASES) urls.push(layout({ path: `work/${c.id}.html`, title: `${c.title} | ${SITE.name}`, desc: c.lead,
-  styles: c.demo ? ['home.css'] : [], scripts: c.demo ? '\n<script type="module" src="{r}lab/netcode-view.js"></script>' : '',
+  styles: c.demo ? ['home.css'] : [], scripts: c.demo ? '\n<script type="module" src="{r}lab/netcode-view.js"></script>\n<script type="module" src="{r}lab/viewport.js"></script>' : '',
   body: `<section class="phead"><div class="w">${crumbs('Reference work', 'projects', c.title)}${status(c)}<h1>${c.title}</h1><p class="lead">${c.lead}</p><dl class="meta"><div><dt>Project type</dt><dd>${c.type}</dd></div></dl></div></section>
 <section><div class="w two"><div><h2>The problem</h2><p>${c.problem}</p></div><div><h2>Our approach</h2><p>${c.approach}</p></div></div></section>
-<section class="tint" id="demo"><div class="w">${c.demo ? `<h2>Hide the delay</h2>${netcode(true)}` : `<figure class="shot"><img src="{r}img/${c.img[0]}" width="${c.img[1]}" height="${c.img[2]}" alt="${c.img[3]}"><figcaption>${c.caption}</figcaption></figure>`}</div></section>
+<section class="tint" id="demo"><div class="w">${c.demo ? `<h2>Hide the delay</h2>${netcode(true)}</div></section><section id="view"><div class="w"><h2>Our own 3D view, without an engine</h2><p>Written directly for the graphics card of your browser. Drag to turn it.</p>${viewport()}` : `<figure class="shot"><img src="{r}img/${c.img[0]}" width="${c.img[1]}" height="${c.img[2]}" alt="${c.img[3]}"><figcaption>${c.caption}</figcaption></figure>`}</div></section>
 <section><div class="w two"><div><h2>${c.demo ? 'Where I did this' : 'What it does'}</h2><ul class="ticks">${li(c.features)}</ul></div><div><h2>Technology</h2><dl class="techs">${c.tech.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>
 <section class="tint"><div class="w"><h2>Good to know</h2><p>${c.limits}</p><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(c.title)}">Talk about something similar</a><a class="btn ghost" href="{r}projects.html">All reference work</a></p></div></section>` }));
 

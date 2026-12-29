@@ -1,4 +1,4 @@
-// Reference builds with their own page, and the drawing of the home page. Same rules as content.mjs: nothing invented.
+// Reference builds with their own page. Same rules as content.mjs: nothing invented.
 const slack = 'https://play.google.com/store/apps/details?id=com.dgs.find.the.aliens';
 export const PLAY = slack;
 
@@ -36,18 +36,3 @@ export const CASES = [
     limits: 'The studio titles were made by teams and belong to their studios. The demo on this page is our own code.',
   },
 ];
-
-// Engineering drawing in the blueprint hero: a request moving through an AI-supported system. x, y in a 720 x 440 box.
-export const DRAWING = {
-  nodes: {
-    slack: [20, 40, 'Request', 'chat, email, app', 'A task arrives as a normal message.'],
-    n8n: [270, 40, 'Intake', 'queue', 'Receives the message and tries again if a step fails.'],
-    plan: [520, 40, 'Orchestrator', 'AI and rules', 'Understands the task and picks who does it.'],
-    agent: [520, 185, 'Agent', 'limited rights', 'Does the work with only the tools of its role.'],
-    checks: [270, 185, 'Checks', 'business rules', 'Failed work goes back to the agent.'],
-    card: [20, 185, 'Status', 'live board', 'Shows where every task is.'],
-    person: [270, 330, 'Person', 'approves', 'Nothing is saved without this step.'],
-    project: [520, 330, 'Your system', 'updated', 'The approved result is saved where you need it.'],
-  },
-  links: [['slack', 'n8n'], ['n8n', 'plan'], ['plan', 'agent'], ['agent', 'checks'], ['checks', 'card'], ['checks', 'person'], ['person', 'project']],
-};

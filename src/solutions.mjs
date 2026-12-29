@@ -127,3 +127,40 @@ export const STACK = [
   ['Frontend and applications', 'What your people and customers use', [['Responsive web apps', 'office'], ['Dashboards and admin panels', 'office'], ['Android apps', 'lingo'], ['React'], ['Next.js'], ['Flutter']]],
   ['Software engineering', 'How the parts become one dependable system', [['System architecture', 'team'], ['Real-time applications', 'quiz'], ['Multiplayer and networking', 'studio'], ['Event-driven workflows', 'team'], ['Business tool integrations', 'team'], ['Physics and simulation', 'studio'], ['Game development', 'studio'], ['Cross-platform apps', 'studio'], ['Microservices']]],
 ].map(([name, note, list]) => ({ name, note, items: list.map(item) }));
+
+// Home page: four areas. Each names the solutions that belong to it.
+export const AREAS = [
+  { art: 'team', name: 'AI engineering and automation', text: 'Take routine work off your team and keep people in charge of the decisions.', links: ['ai-teams', 'knowledge-support', 'document-processing'] },
+  { art: 'platform', name: 'Custom software and SaaS', text: 'Replace spreadsheets and workarounds with one system that follows your process.', links: ['business-platforms'] },
+  { art: 'data', name: 'Data and integration', text: 'Connect your tools and work from one agreed set of figures.', links: ['data-commerce'] },
+  { art: 'live', name: 'Real-time and interactive systems', text: 'Specialist work for live collaboration, simulation, 3D and games.', links: ['real-time'] },
+];
+
+// Home page: things that exist and can be inspected. "works" and "not" must stay true, check them before every change.
+export const EVIDENCE = [
+  { title: 'An AI team we use ourselves', kind: 'Internal system, in use', img: ['img/ai-team.jpg', 1400, 653, 'A real task in our workspace: the request in Slack, its card in ClickUp and the approval'],
+    problem: 'AI can change files quickly, but a wrong change is just as quick.', built: 'Requests arrive in Slack. An agent works in a separate copy, automated checks test the result, and a person approves it.',
+    works: 'Slack, ClickUp, automated checks and approval, with real tasks.', not: 'Not a client installation. It runs on one computer.', stack: ['Python', 'n8n', 'PostgreSQL', 'Claude'], links: [['See how it is built', 'solutions/ai-teams.html#shown']] },
+  { title: 'A support assistant that names its source', kind: 'Working system, sample company', video: ['answer', 'Recording: the assistant answers a price question and names its source'],
+    problem: 'Chatbots sound certain, even when they are wrong.', built: 'The assistant answers only from approved content. Prices that are not in the source are blocked, and open questions go to a person.',
+    works: 'Answers with a source, blocked numbers and handover to a contact form.', not: 'The company in the recording is invented.', stack: ['Node.js', 'JavaScript', 'Local or hosted AI'], links: [['Watch both recordings', 'work/support.html']] },
+  { title: 'A complete app with an AI tutor', kind: 'Own product, public code', img: ['img/lingolingo.jpg', 1200, 750, 'LingoLingo: learning progress, AI tutor and conversation practice'],
+    problem: 'An AI feature must stay available and affordable for every user.', built: 'An Android app with accounts and synchronisation, an API, a database and an AI tutor. If one AI provider fails, the next one answers.',
+    works: 'App, API, accounts and tutor. You can read the code.', not: 'Our own product, not client work.', stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Kotlin'], links: [['Read the code on GitHub', 'https://github.com/wasimjj/LingoLingo']] },
+];
+
+// From the CV. The current employer is left out on purpose.
+export const EXPERIENCE = [
+  ['2024 to 2025', 'Université Marie et Louis Pasteur, France', 'Interactive visitor application with live weather and 360° images'],
+  ['2024', 'iBLOXX Studios, United Arab Emirates', 'StrayShot: online modes and the database design for inventory and progress'],
+  ['2023 to 2024', 'Magic Media, remote', 'Real-time sessions for students and teachers, with reconnection'],
+  ['2020 to 2023', 'Avrioc, United Arab Emirates', 'MyWhoosh cycling platform: live data and server communication in several languages'],
+  ['2012 to 2019', 'Big Wolf / Nybble Tech and Black Sprite, Pakistan', 'Software and game development with Unity'],
+];
+
+export const NEXT = [
+  ['You write a few lines', 'What happens today, which tools are involved and what goes wrong. No specification needed.'],
+  ['We talk about it', 'We ask questions and say openly if software is not the answer.'],
+  ['You get a written plan', 'What we would build first, what it includes and what it costs. Then you decide.'],
+  ['You test a small first version', 'With your own examples. We extend it once it proves useful.'],
+];

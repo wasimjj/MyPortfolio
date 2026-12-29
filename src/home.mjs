@@ -1,29 +1,11 @@
 // Markup of the home page and of the parts it shares with the solution pages. Wording and facts are in solutions.mjs and lab.mjs.
-import { DRAWING } from './lab.mjs';
-import { SOLUTIONS, STACK } from './solutions.mjs';
+import { SOLUTIONS, STACK, AREAS, EVIDENCE, EXPERIENCE, NEXT } from './solutions.mjs';
 import { COLUMNS, SCENARIOS } from '../lab/orchestra.js';
 import { PROBLEMS, STAGES, codeView, appView } from '../lab/studio.js';
 import { SAMPLES } from '../lab/pipeline.js';
 
 const li = (a) => a.map((x) => `<li>${x}</li>`).join('');
 const attr = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
-
-// --- Drawing: boxes are 180 x 70, links leave and enter in the middle of a side ---
-const W = 180, H = 70;
-export function drawing() {
-  const { nodes, links } = DRAWING;
-  const path = ([a, b]) => {
-    const [ax, ay] = nodes[a], [bx, by] = nodes[b];
-    if (ay === by) { const right = bx > ax; const x1 = right ? ax + W : ax, x2 = right ? bx : bx + W, m = (x1 + x2) / 2; return `M${x1} ${ay + H / 2}C${m} ${ay + H / 2} ${m} ${by + H / 2} ${x2} ${by + H / 2}`; }
-    const x1 = ax + W / 2, y1 = ay + H, x2 = bx + W / 2, m = (y1 + by) / 2; return `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${by}`;
-  };
-  return `<svg class="drawing" viewBox="0 0 720 440" role="group" aria-label="How a request moves through an AI-supported system">
-    ${links.map((l) => `<g data-link="${l.join(' ')}"><path class="wire" d="${path(l)}"/><path class="flow" pathLength="100" d="${path(l)}"/></g>`).join('')}
-    ${Object.entries(nodes).map(([k, [x, y, name, sub, text]], i) => `<g class="dn" data-dn="${k}" tabindex="0" role="button" aria-label="${name}: ${text}" transform="translate(${x} ${y})"><rect width="${W}" height="${H}"/><path class="tick" d="M0 14V0H14M${W - 14} ${H}H${W}V${H - 14}"/><text class="no" x="${W - 12}" y="20" text-anchor="end">0${i + 1}</text><text class="nm" x="14" y="32">${name}</text><text class="sb" x="14" y="53">${sub}</text></g>`).join('\n    ')}
-    <path class="dim" d="M20 422H700M20 415v14M700 415v14"/><text class="sb" x="360" y="437" text-anchor="middle">request to saved work</text>
-  </svg>
-  <p class="annot" aria-live="polite">Point at a part to see what it does.</p>`;
-}
 
 const radio = (name, value, label, checked) => `<label><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
 const range = (id, label, min, max, step, value, unit = '') => `<label class="range" for="${id}"><span>${label}</span><output for="${id}">${value}${unit}</output><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" data-unit="${unit}"></label>`;
@@ -41,6 +23,7 @@ const ART = {
   knowledge: `${box(26, 36, 150, 168, '')}${bars(44, 62, [80, 112, 98])}<path class="mark" d="M44 116h112M44 131h76"/>${bars(44, 158, [112, 90])}${link('M176 124C215 124 205 84 244 84')}${box(244, 48, 180, 78, '')}${bars(262, 74, [140, 112, 84])}${box(244, 146, 142, 34, 'Source: page 3', 'hot')}`,
   documents: `${box(26, 30, 136, 180, '')}<text x="44" y="58">Invoice</text>${bars(44, 82, [96, 72, 96, 60])}<path class="mark" d="M44 160h96"/>${link('M162 120H224')}${box(224, 92, 70, 56, 'Check', 'hot')}${link('M294 120C322 120 312 76 340 76')}${link('M294 120C322 120 312 168 340 168')}${box(340, 56, 90, 40, 'Saved', 'good')}${box(340, 148, 90, 40, 'Review')}`,
   platform: `${box(26, 34, 258, 168, '')}<path class="ln" d="M26 60h258M92 60v142"/><g class="pts"><circle cx="42" cy="47" r="3.500"/><circle cx="54" cy="47" r="3.500"/><circle cx="66" cy="47" r="3.500"/></g>${bars(40, 82, [36, 28, 36])}${bars(108, 84, [150, 150, 150, 150])}<path class="mark" d="M108 162h70"/>${box(316, 34, 72, 128, '')}${bars(328, 62, [48, 34, 48])}<path class="mark" d="M328 122h48"/>${link('M352 162v34H284')}<text class="cap" x="352" y="222" text-anchor="middle">One API</text>`,
+  live: `${box(24, 60, 104, 74, '')}${bars(38, 80, [60, 76, 44])}${box(24, 158, 50, 62, '')}${bars(33, 178, [30, 22])}${link('M128 97C165 97 160 120 190 120')}${link('M74 189C150 189 140 120 190 120')}${box(190, 92, 88, 56, 'Server', 'hot')}${link('M278 120C312 120 306 84 340 84')}${box(340, 38, 90, 92, '')}<path class="ln" d="M358 98l27-46 27 46zM385 52v46"/><text class="cap" x="350" y="190" text-anchor="middle">One shared state</text>`,
   data: `${box(20, 40, 84, 34, 'Shop')}${box(20, 103, 84, 34, 'Files')}${box(20, 166, 84, 34, 'ERP')}${link('M104 57C142 57 132 120 170 120')}${link('M104 120H170')}${link('M104 183C142 183 132 120 170 120')}${box(170, 94, 70, 52, 'Check', 'hot')}${link('M240 120H284')}${box(284, 40, 146, 160, '')}<path class="axis" d="M302 180h112"/><path class="col" d="M314 178v-34M338 178v-58M362 178v-46M386 178v-84"/>`,
 };
 const art = (s) => s.art === 'net' ? netcode(false) : `<svg class="art" viewBox="0 0 450 240" role="img" aria-label="Diagram: ${attr(s.title)}">${ART[s.art]}</svg>`;
@@ -55,14 +38,13 @@ const studio = () => { const s = PROBLEMS[0]; return `<div class="ws" data-stage
           <div class="w-mid"><p class="w-person">Person approves</p><div class="w-core"><b>AI agent</b><small>${STAGES[0]}</small></div><ul class="w-tools" aria-label="Tools of the agent">${li(s.tools)}</ul></div>
           <div class="w-app" role="group" aria-label="Result in a business application">${appView(s)}</div></div></div>
       <div class="w-foot"><p class="w-says">${s.says[0]}</p><button type="button" class="w-play">Pause</button><ol class="w-rail" aria-hidden="true">${li(STAGES)}</ol></div>
-      <p class="w-note">Example data</p></div>`; };
+      <p class="w-note">Simulated example</p></div>`; };
 
-export const orchestra = () => `<div class="orch">
+export const orchestra = () => `<p class="demo-label"><b>Interactive prototype with simulated AI.</b> In a real installation, a language model reads the request and the agents call your systems through their APIs.</p><div class="orch">
   <div class="o-top"><fieldset class="seg"><legend>Example request</legend>${SCENARIOS.map((s, i) => radio('scenario', s.id, s.label, i === 0)).join('')}</fieldset></div>
   <div class="map"><svg aria-hidden="true"></svg>${COLUMNS.map(([name, list]) => `<div class="o-col"><h3>${name}</h3><ul>${list.map(([k, label]) => `<li data-o="${k}">${label}</li>`).join('')}</ul></div>`).join('')}</div>
   <div class="o-run"><div><p class="o-request">“${SCENARIOS[0].request}”</p><p class="o-control"><button type="button" class="btn small o-play">Run this request</button><button type="button" class="btn small o-approve" hidden>Approve</button><span class="o-state" role="status">Ready</span></p></div><ol class="o-steps">${li(SCENARIOS[0].steps.map((s) => s[1]))}</ol></div>
-</div>
-<p class="fine">Illustration with fixed example requests. No AI model runs on this page.</p>`;
+</div>`;
 
 export const stack = (up = '') => `<div class="tech-grid">${STACK.map((g) => `<section class="tg"><h3>${g.name}</h3><p>${g.note}</p><ul>${g.items.map((i) => i.href ? `<li><a href="${up}${i.href}" title="Used in: ${i.where}">${i.name}</a></li>` : `<li><span>${i.name}</span></li>`).join('')}</ul></section>`).join('\n  ')}</div>
 <p class="tech-key"><span class="k1">Used in work shown on this site. Select one to see where.</span><span class="k2">Offered for client projects.</span></p>`;
@@ -75,46 +57,8 @@ const NODES = [
   ['output', 'Output', 'Record'],
 ];
 
-export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><div class="w">
-  <div class="intro">
-    <p class="avail">Available for new projects, Paris area or remote</p>
-    <h1>Custom software, <span>with AI built in.</span></h1>
-    <div class="say"><p class="lead">We don’t just use AI tools. We engineer intelligent solutions that solve real business problems, connected to the systems you already use.</p>
-    <p class="roles"><span>AI and automation</span><span>Backend and data</span><span>Web, mobile, real-time</span></p>
-    <p class="actions"><a class="btn" href="contact.html">Discuss your project</a><a class="btn ghost" href="#work">See what we build</a></p></div>
-  </div>
-  <div class="stage">
-    <div class="scene" data-scene="studio">${studio()}</div>
-    <div class="scene" data-scene="spatial"><canvas role="img" aria-label="3D view with three objects: AI, game and web engineering. Drag to turn it."></canvas>
-      <div class="tools"><fieldset class="seg"><legend>Display</legend>${radio('view-mode', 'lit', 'Rendered', true)}${radio('view-mode', 'wire', 'Wireframe')}</fieldset><fieldset class="seg"><legend>Camera</legend>${radio('view-cam', 'persp', 'Persp.', true)}${radio('view-cam', 'front', 'Front')}${radio('view-cam', 'top', 'Top')}</fieldset></div>
-      <div class="inspector"><fieldset class="seg objs"><legend>Selected object</legend>${radio('view-obj', 'ai', 'AI', true)}${radio('view-obj', 'game', 'Game')}${radio('view-obj', 'web', 'Web')}</fieldset>
-        <p class="obj-text" aria-live="polite"></p><dl><div><dt>Triangles</dt><dd data-tris>0</dd></div><div><dt>Turn</dt><dd data-yaw>0°</dd></div><div><dt>Tilt</dt><dd data-pitch>0°</dd></div></dl><a class="obj-link" href="solutions/ai-teams.html">See the solution</a></div></div>
-    <div class="scene" data-scene="blueprint">${drawing()}</div>
-  </div>
-</div>
-<div class="telemetry"><div class="w"><dl aria-label="Page status">
-  <div><dt>System</dt><dd data-t="system" class="ok">Online</dd></div>
-  <div><dt>Engine</dt><dd data-t="engine">HTML</dd></div>
-  <div><dt>Frames</dt><dd data-t="fps">idle</dd></div>
-  <div><dt>Frame time</dt><dd data-t="ms">idle</dd></div>
-  <div class="sim"><dt>AI latency</dt><dd data-t="latency">0 ms</dd></div>
-  <div><dt>AI pipeline</dt><dd data-t="pipeline" class="ok">Ready</dd></div></dl>
-  <button type="button" class="render" aria-pressed="false"><span>Render</span> <b data-t="render">Active</b></button>
-  <p class="legend">Live values. <span>Dashed: simulated</span></p></div></div>
-</section>
-
-<section class="projects" id="work"><div class="w">
-  <header class="shead"><h2>What we can build for you</h2><p>Six kinds of systems, each adapted to the client. They show our approach and are not client references. <a href="solutions.html">All solutions</a></p></header>
-  <div class="cards">${SOLUTIONS.map((s) => card(s)).join('\n  ')}</div>
-</div></section>
-
-<section class="orchestration" id="orchestration"><div class="w">
-  <header class="shead"><h2>AI teams that work inside your business</h2><p>People write what they need. Agents do the work in your systems. Rules and people keep control. <a href="solutions/ai-teams.html">How it is built</a></p></header>
-  ${orchestra()}
-</div></section>
-
-<section class="lab" id="lab"><div class="w">
-  <header class="shead"><h2>Test the control around the AI</h2><p>Set when software may decide and when a person must. Drag the nodes, change the settings and press Start. Fixed word rules stand in for the AI model, so nothing leaves your browser.</p></header>
+// The control around the AI, on the page about document processing.
+export const editor = () => `<p class="demo-label"><b>Interactive prototype with simulated AI.</b> Fixed word rules stand in for the model, so nothing leaves your browser. In a real installation, a language model reads the document and the same rules decide what a person has to see.</p>
   <div class="editor">
     <div class="bar-top"><button type="button" class="btn small" id="run">Start</button><button type="button" class="btn small ghost" id="reset">Reset</button><p id="run-state" role="status">Ready. Select a node to change it.</p></div>
     <div class="board" id="board"><svg aria-hidden="true">${NODES.slice(1).map((_, i) => `<g data-wire="${i}"><path class="wire"/><path class="flow" pathLength="100"/></g>`).join('')}</svg>
@@ -126,19 +70,49 @@ export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><d
       <div data-for="check" hidden><h3>Check</h3>${range('p-need', 'Save without a person from', 0, 100, 5, 80, '%')}<p class="help">Below this share of filled fields, a person has to approve.</p><h4>Result</h4><p data-out="check">Press Start to see it.</p></div>
       <div data-for="output" hidden><h3>Output</h3><p data-out="verdict">Press Start to see it.</p><button type="button" class="btn small" id="approve" hidden>Approve</button><pre data-out="output" hidden></pre></div>
     </aside>
+  </div>`;
+
+// Our own 3D engine work, on the page about real-time systems. The box always uses the Spatial design.
+export const viewport = () => `<div class="viewport" data-theme="spatial"><canvas role="img" aria-label="3D view with three objects: AI, games and web systems. Drag to turn it."></canvas>
+      <div class="tools"><fieldset class="seg"><legend>Display</legend>${radio('view-mode', 'lit', 'Rendered', true)}${radio('view-mode', 'wire', 'Wireframe')}</fieldset><fieldset class="seg"><legend>Camera</legend>${radio('view-cam', 'persp', 'Persp.', true)}${radio('view-cam', 'front', 'Front')}${radio('view-cam', 'top', 'Top')}</fieldset></div>
+      <div class="inspector"><fieldset class="seg objs"><legend>Selected object</legend>${radio('view-obj', 'ai', 'AI', true)}${radio('view-obj', 'game', 'Game')}${radio('view-obj', 'web', 'Web')}</fieldset>
+        <p class="obj-text" aria-live="polite"></p><dl><div><dt>Triangles</dt><dd data-tris>0</dd></div><div><dt>Turn</dt><dd data-yaw>0°</dd></div><div><dt>Tilt</dt><dd data-pitch>0°</dd></div></dl><a class="obj-link" href="solutions/ai-teams.html">See the solution</a></div></div><p class="actions"><button type="button" class="btn small ghost still">Pause movement</button></p>`;
+
+const proof = (e) => `<article class="ev"><div class="ev-pic">${e.video ? `<video class="loop" src="media/${e.video[0]}.mp4" poster="media/${e.video[0]}.jpg" width="760" height="800" muted loop playsinline controls preload="none" aria-label="${e.video[1]}"></video>` : `<img src="${e.img[0]}" width="${e.img[1]}" height="${e.img[2]}" loading="lazy" alt="${e.img[3]}">`}</div>
+    <div class="ev-text"><p class="cat">${e.kind}</p><h3>${e.title}</h3><p class="ev-problem">${e.problem} ${e.built}</p><dl><div><dt>Works today</dt><dd>${e.works}</dd></div><div><dt>Good to know</dt><dd>${e.not}</dd></div></dl><ul class="chips">${li(e.stack)}</ul><p>${e.links.map(([name, href]) => `<a href="${href}">${name}</a>`).join('')}</p></div></article>`;
+
+export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><div class="w">
+  <div class="intro">
+    <p class="avail">Available for new projects, Paris area or remote</p>
+    <h1>AI-powered software. <span>Built around your business.</span></h1>
+    <p class="lead">We don’t just use AI tools. We engineer software, AI agents and automation that connect your systems and solve real business problems.</p>
+    <p class="for">For businesses, startups and teams that need more than off-the-shelf software.</p>
+    <p class="actions"><a class="btn" href="contact.html">Discuss your project</a><a class="btn ghost" href="#evidence">See working systems</a></p>
   </div>
+  <div class="stage">${studio()}</div>
 </div></section>
 
-<section class="technology" id="technology"><div class="w">
-  <header class="shead"><h2>The whole stack, not only the prompt</h2><p>An AI model is one part. The interface, rules, data, access and hosting around it decide whether it is useful in a business.</p></header>
-  ${stack()}
+<section class="evidence" id="evidence"><div class="w">
+  <header class="shead"><h2>Working systems you can inspect</h2><p>All three are our own work, not client projects. Each one says what works and what does not. <a href="projects.html">All reference work</a></p></header>
+  ${EVIDENCE.map(proof).join('\n  ')}
+</div></section>
+
+<section class="areas" id="work"><div class="w">
+  <header class="shead"><h2>What we can build for you</h2><p>Start with the problem. We choose the technology that fits it. <a href="technology.html">Our full technology range</a></p></header>
+  <div class="area-grid">${AREAS.map((a) => `<article class="area"><svg class="art" viewBox="0 0 450 240" aria-hidden="true">${ART[a.art]}</svg><div><h3>${a.name}</h3><p>${a.text}</p><ul>${a.links.map((id) => { const s = SOLUTIONS.find((x) => x.id === id); return `<li><a href="solutions/${id}.html">${s.title}</a></li>`; }).join('')}</ul></div></article>`).join('\n  ')}</div>
+</div></section>
+
+<section class="lead-by" id="experience"><div class="w">
+  <div class="who"><h2>You work directly with the engineer who builds it</h2><p>${SITE.name} leads every project: a senior software engineer with 12+ years of experience, much of it in software that many people use at the same moment. That work taught us to plan for failure first, and it is how we build AI systems today.</p><p class="actions"><a class="btn small ghost" href="${SITE.linkedin}">LinkedIn profile</a><a class="btn small ghost" href="${SITE.github}">GitHub</a></p></div>
+  <ol class="jobs" aria-label="Professional experience">${EXPERIENCE.map(([when, where, what]) => `<li><span>${when}</span><div><b>${where}</b><p>${what}</p></div></li>`).join('')}</ol>
+  <div class="recs"><h3>Professional recommendations</h3><div>${[QUOTES[1], QUOTES[0]].map(([t, n, role]) => `<figure><blockquote>“${t}”</blockquote><figcaption>${n}, ${role}. Former colleague, <a href="${SITE.linkedin}">LinkedIn</a>, January 2022</figcaption></figure>`).join('')}</div></div>
 </div></section>
 
 <section class="closing" id="talk"><div class="w">
-  <figure class="quote"><blockquote>“${QUOTES[1][0]}”</blockquote><figcaption>${QUOTES[1][1]}, ${QUOTES[1][2]}. Colleague, LinkedIn recommendation, January 2022</figcaption></figure>
   <div class="cta"><div class="backdrop" aria-hidden="true"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><path d="M0 200H800M400 0V400M0 0L800 400M800 0L0 400"/><circle cx="400" cy="200" r="60"/><circle cx="400" cy="200" r="120"/><circle cx="400" cy="200" r="190"/><circle cx="400" cy="200" r="300"/></svg></div>
-    <h2>Tell us what should work better.</h2>
-    <p>Describe the process, the systems involved and what goes wrong today. We reply with questions, a first technical idea and an honest view of whether software is the answer.</p>
-    <p class="actions"><a class="btn" href="contact.html">Describe your project</a><a class="btn ghost" href="services.html#process">How we work</a></p>
-    <dl class="block"><div><dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>Led by</dt><dd>${SITE.name}, software engineer, 12+ years</dd></div><div><dt>Based in</dt><dd>Paris area, France</dd></div><div><dt>Languages</dt><dd>English, French</dd></div><div><dt>Profiles</dt><dd><a href="${SITE.linkedin}">LinkedIn</a> <a href="${SITE.github}">GitHub</a> <a href="${SITE.upwork}">Upwork</a></dd></div></dl></div>
+    <h2>Let’s solve a real business problem.</h2>
+    <p>Tell us what you want to improve, automate or build. This is what happens next.</p>
+    <ol class="next">${NEXT.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>
+    <p class="actions"><a class="btn" href="contact.html">Discuss your project</a><a class="btn ghost" href="mailto:${SITE.email}">${SITE.email}</a></p>
+    <dl class="block"><div><dt>Based in</dt><dd>Paris area, France</dd></div><div><dt>Languages</dt><dd>English, French</dd></div><div><dt>Also on</dt><dd><a href="${SITE.upwork}">Upwork</a></dd></div></dl></div>
 </div></section>`;
