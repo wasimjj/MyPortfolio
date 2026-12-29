@@ -175,9 +175,11 @@ export const GAMES = [
   ['cake', 'Cake Stack 3D', 'Collect, bake and decorate on the run', 'com.dgs.bakery.stack'],
 ];
 
-// Studio titles. The videos stay on the companies' YouTube channels and are embedded from there, never copied. Each was published while Wasim worked there.
+// Studio titles. The videos stay on the companies' YouTube channels and are embedded from there, never copied. The first three were published while Wasim worked there.
 export const STUDIO = [
   { video: '57U-QbMRmU8', name: 'Xctuality', when: 'Since 2023', role: 'Game projects in Unreal Engine and Unity, and performance optimisation.', film: '“Ascension” by Xctuality, published by Unreal Engine', site: 'https://xctuality.com' },
   { video: 'Q4kNVen-4tU', name: 'StrayShot', when: '2024, iBLOXX Studios', role: 'Battle Royale and Team Deathmatch modes, and the database design for inventory and progress.', film: 'Official “Urban Ruins” teaser by StrayShot', site: 'https://www.strayshot.game' },
   { video: 'HJhwfn1ZuLo', name: 'MyWhoosh', when: '2020 to 2023, Avrioc', role: 'Live data, communication between server and game, and several languages.', film: 'Official “Arabia World” film by MyWhoosh', site: 'https://mywhoosh.com' },
+  // Wasim's part and dates are not confirmed yet, so only facts about the game are stated.
+  { video: 'Z02uj7-P8pI', name: 'Wiz Khalifa’s Weed Farm', when: 'Released 2017, Metamoki', role: 'Mobile farming and management game with the musician Wiz Khalifa.', film: 'Official trailer by Wiz Khalifa, 2019', site: 'https://apps.apple.com/us/app/wiz-khalifas-weed-farm/id1207493846', link: 'Weed Farm on the App Store' },
 ];
