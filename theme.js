@@ -44,7 +44,7 @@
       frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
     };
     addEventListener('pointermove', (e) => {
-      if (root.dataset.theme === 'blueprint') return;
+      if (['blueprint', 'clay'].includes(root.dataset.theme)) return;
       tx = e.clientX; ty = e.clientY; root.style.setProperty('--glow', 1);
       frame ||= requestAnimationFrame(step);
     }, { passive: true });

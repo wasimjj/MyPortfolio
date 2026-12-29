@@ -1,8 +1,9 @@
 // Turns src/content.mjs into the finished pages. Run: node build.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { SITE, PROBLEMS, SERVICES, WORK, MORE, STEPS, WHY, TECH, QUOTES } from './src/content.mjs';
+import { SITE, PROBLEMS, SERVICES, WORK, MORE, STEPS, WHY, QUOTES } from './src/content.mjs';
 import { CASES } from './src/lab.mjs';
-import { homeBody, netcode } from './src/home.mjs';
+import { SOLUTIONS, RANGE } from './src/solutions.mjs';
+import { homeBody, netcode, orchestra, card } from './src/home.mjs';
 
 const ICONS = {
   agent: '<circle cx="24" cy="24" r="7"/><path d="M24 4v13M24 31v13M4 24h13M31 24h13"/><circle cx="24" cy="4" r="2.5"/><circle cx="44" cy="24" r="2.5"/><circle cx="24" cy="44" r="2.5"/><circle cx="4" cy="24" r="2.5"/>',
@@ -17,9 +18,11 @@ const li = (a) => a.map((x) => `<li>${x}</li>`).join('');
 const logo = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l7 16 6-13 6 13 7-16"/><circle cx="16" cy="11" r="3"/></svg>';
 
 const SWATCH = {
-  shader: ['Shader Lab', 'background:#0A0B0E;border:1px solid #323948', '<g stroke="none" fill="#00F0FF"><circle cx="19" cy="14" r="2.4"/><circle cx="12" cy="14" r="1.700"/><circle cx="26" cy="14" r="1.700"/><circle cx="19" cy="7" r="1.700"/><circle cx="19" cy="21" r="1.700"/><g fill="#10B981"><circle cx="12" cy="7" r="1.100"/><circle cx="26" cy="7" r="1.100"/><circle cx="12" cy="21" r="1.100"/><circle cx="26" cy="21" r="1.100"/><circle cx="5" cy="14" r="1"/><circle cx="33" cy="14" r="1"/></g></g>'],
-  spatial: ['Spatial Engine', 'background:linear-gradient(135deg,#3a3d5c,#1c1e26);border:1px solid #ffffff40', '<path stroke="#F59E0B" d="M19 5l9 4.500v9L19 23l-9-4.500v-9zM10 9.500l9 4.500 9-4.500M19 14v9"/>'],
-  blueprint: ['Blueprint Studio', 'background:#F8F9FA;border:1px solid #0F172A', '<g stroke="#0F172A"><path d="M5 6h8v6H5zM25 16h8v6h-8z"/><path stroke="#FF4D00" d="M13 9c8 0 4 10 12 10"/></g>'],
+  shader: ['Shader', 'background:#0A0B0E;border:1px solid #323948', '<g stroke="none" fill="#00F0FF"><circle cx="19" cy="14" r="2.4"/><circle cx="12" cy="14" r="1.700"/><circle cx="26" cy="14" r="1.700"/><circle cx="19" cy="7" r="1.700"/><circle cx="19" cy="21" r="1.700"/><g fill="#10B981"><circle cx="12" cy="7" r="1.100"/><circle cx="26" cy="7" r="1.100"/><circle cx="12" cy="21" r="1.100"/><circle cx="26" cy="21" r="1.100"/><circle cx="5" cy="14" r="1"/><circle cx="33" cy="14" r="1"/></g></g>'],
+  glass: ['Glass', 'background:linear-gradient(130deg,#0f8c8c,#123a5c 45%,#a5426f);border:1px solid #ffffff55', '<rect x="8" y="6" width="22" height="16" rx="4" fill="#ffffff38" stroke="#fff" stroke-width="1"/><path stroke="#fff" d="M12 11h9M12 16h14"/>'],
+  clay: ['Clay', 'background:#DCE6EC;border:1px solid #a9bac5', '<circle cx="15" cy="14" r="7.500" fill="#3455C9" stroke="none"/><circle cx="26" cy="17" r="5" fill="#EE7752" stroke="none"/><path stroke="#ffffffb0" stroke-width="2" stroke-linecap="round" d="M11 11.500a5 5 0 0 1 4-2.500"/>'],
+  spatial: ['Spatial', 'background:linear-gradient(135deg,#3a3d5c,#1c1e26);border:1px solid #ffffff40', '<path stroke="#F59E0B" d="M19 5l9 4.500v9L19 23l-9-4.500v-9zM10 9.500l9 4.500 9-4.500M19 14v9"/>'],
+  blueprint: ['Blueprint', 'background:#F8F9FA;border:1px solid #0F172A', '<g stroke="#0F172A"><path d="M5 6h8v6H5zM25 16h8v6h-8z"/><path stroke="#FF4D00" d="M13 9c8 0 4 10 12 10"/></g>'],
 };
 const dock = `<fieldset class="dock"><legend>Design of this website</legend><div><span class="thumb" aria-hidden="true"></span>${Object.entries(SWATCH).map(([k, [name, style, art]]) => `<label><input type="radio" name="theme" value="${k}"${k === 'shader' ? ' checked' : ''}><svg viewBox="0 0 38 28" style="${style}" aria-hidden="true">${art}</svg><span>${name}</span></label>`).join('')}</div></fieldset>`;
 
@@ -44,7 +47,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101321'/><path d='M5 9l6 14 5-11 5 11 6-14' fill='none' stroke='%239d86ff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="${r}styles.css">
 <link rel="stylesheet" href="${r}themes.css">${styles.map((s) => `\n<link rel="stylesheet" href="${r}${s}">`).join('')}
-<script>(d=>{d.classList.add('js');try{const t=localStorage.theme;if(/^(shader|spatial|blueprint)$/.test(t))d.dataset.theme=t}catch{}})(document.documentElement)</script>
+<script>(d=>{d.classList.add('js');try{const t=localStorage.theme;if(/^(${Object.keys(SWATCH).join('|')})$/.test(t))d.dataset.theme=t}catch{}})(document.documentElement)</script>
 <script src="${r}theme.js" defer></script>
 <script src="${r}site.js" defer></script>${scripts.replaceAll('{r}', r)}${data ? `\n<script type="application/ld+json">${JSON.stringify(data)}</script>` : ''}
 </head>
@@ -53,16 +56,16 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <header class="nav"><div class="w">
   <a class="logo" href="${home}">${logo}<span>${SITE.name}</span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-  <nav id="links" aria-label="Main"><a href="${home}#work">Projects</a><a href="${home}#lab">Lab</a><a href="${home}#skills">Skills</a><a href="${r}services.html">Services</a><a href="${r}videos.html">Videos</a><a href="${r}about.html">About</a><a class="btn small" href="${r}contact.html">Let’s Work Together</a></nav>
+  <nav id="links" aria-label="Main"><a href="${r}solutions.html">Solutions</a><a href="${home}#orchestration">AI teams</a><a href="${home}#technology">Technology</a><a href="${r}services.html">Services</a><a href="${r}projects.html">Reference work</a><a href="${r}about.html">About</a><a class="btn small" href="${r}contact.html">Discuss a project</a></nav>
 </div></header>
 <main id="main">
 ${body.replaceAll('{r}', r)}
 </main>
 <footer class="foot"><div class="w">
   <div class="fbrand"><a class="logo" href="${home}">${logo}<span>${SITE.name}</span></a><p>AI engineering, automation, data and custom software for businesses. Based in France, working remotely.</p></div>
+  <nav aria-label="Solutions"><h2>Solutions</h2>${SOLUTIONS.map((s) => `<a href="${r}solutions/${s.id}.html">${s.title}</a>`).join('')}</nav>
   <nav aria-label="Services"><h2>Services</h2>${SERVICES.map((s) => `<a href="${r}services/${s.id}.html">${s.title}</a>`).join('')}</nav>
-  <nav aria-label="Our work"><h2>Our work</h2>${[...CASES, ...WORK].map((w) => `<a href="${r}work/${w.id}.html">${w.title}</a>`).join('')}</nav>
-  <nav aria-label="Company"><h2>Company</h2><a href="${r}projects.html">All projects</a><a href="${r}videos.html">Videos</a><a href="${r}about.html">About</a><a href="${r}contact.html">Contact</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.github}">GitHub</a><a href="${SITE.youtube}">YouTube</a><a href="${r}privacy.html">Privacy Policy</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="${r}projects.html">Reference work</a><a href="${r}videos.html">Videos</a><a href="${r}about.html">About</a><a href="${r}contact.html">Contact</a><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.github}">GitHub</a><a href="${SITE.youtube}">YouTube</a><a href="${r}privacy.html">Privacy Policy</a></nav>
   <p class="copy">© 2026 ${SITE.name}</p>
 </div></footer>
 ${dock}
@@ -73,7 +76,7 @@ ${dock}
   return index ? url : null;
 }
 
-const close = `<section class="final"><div class="w reveal"><h2>Have a Business Challenge? Let’s Engineer the Solution.</h2><p>Tell us what is slowing your business down. We’ll explore how AI, automation and intelligent software can help.</p><p class="actions"><a class="btn" href="{r}contact.html">Start a Conversation</a><a class="btn ghost" href="{r}services.html#solutions">Explore Our Solutions</a></p></div></section>`;
+const close = `<section class="final"><div class="w reveal"><h2>Have a Business Challenge? Let’s Engineer the Solution.</h2><p>Tell us what is slowing your business down. We’ll explore how AI, automation and intelligent software can help.</p><p class="actions"><a class="btn" href="{r}contact.html">Start a Conversation</a><a class="btn ghost" href="{r}solutions.html">Explore Our Solutions</a></p></div></section>`;
 
 const status = (w) => `<span class="status ${w.status[0]}">${w.status[1]}</span>`;
 const avatar = (n) => `<span class="avatar" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('')}</span>`;
@@ -82,12 +85,12 @@ const film = (file, img, w, h, label) => `<button class="play" type="button" dat
 
 const urls = [];
 // Old links to sections of the former home page lead to the pages that hold them now.
-const MOVED = { services: 'services.html#services', solutions: 'services.html#solutions', process: 'services.html#process', why: 'services.html#why', technology: 'services.html#technology', testimonials: 'about.html', videos: 'videos.html', showreel: 'videos.html#showreel', adverts: 'videos.html#adverts', 'course-ad': 'videos.html#course-ad' };
+const MOVED = { services: 'services.html#services', solutions: 'solutions.html', process: 'services.html#process', why: 'services.html#why', testimonials: 'about.html', videos: 'videos.html', showreel: 'videos.html#showreel', adverts: 'videos.html#adverts', 'course-ad': 'videos.html#course-ad' };
 urls.push(layout({
-  path: 'index.html', title: 'Wasim Bashir | AI engineer, software and game developer', desc: 'I build AI-powered business solutions, intelligent automation systems, interactive applications and real-time experiences. Based near Paris, available now.',
+  path: 'index.html', title: 'Wasim Bashir | Custom software and AI engineering', desc: 'Custom software with AI built in: agents, automation, backend, data, web, mobile and real-time systems, connected to the tools your business already uses.',
   styles: ['home.css'],
-  scripts: `\n<script>{const to=${JSON.stringify(MOVED)}[location.hash.slice(1)];if(to)location.replace(to)}</script>\n<script type="module" src="lab/home.js"></script>`,
-  data: { '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, url: SITE.url, email: SITE.email, image: SITE.url + 'img/share.jpg', jobTitle: 'AI Engineer', description: 'AI engineer, software engineer and game developer.', address: { '@type': 'PostalAddress', addressCountry: 'FR' }, sameAs: [SITE.linkedin, SITE.github, SITE.youtube, SITE.upwork] },
+  scripts: `\n<script>{const to=${JSON.stringify(MOVED)}[location.hash.slice(1)];if(to)location.replace(to)}</script>\n<script type="module" src="lab/home.js"></script>\n<script type="module" src="lab/orchestra.js"></script>`,
+  data: { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url, email: SITE.email, image: SITE.url + 'img/share.jpg', description: 'Custom software and AI engineering for businesses.', address: { '@type': 'PostalAddress', addressCountry: 'FR' }, founder: { '@type': 'Person', name: SITE.name }, sameAs: [SITE.linkedin, SITE.github, SITE.youtube, SITE.upwork] },
   body: homeBody({ SITE, QUOTES }),
 }));
 
@@ -114,14 +117,32 @@ urls.push(layout({ path: 'services.html', title: `Services | ${SITE.name}`, desc
   <div class="stack" aria-hidden="true"><span>Your team decides</span><span>Checks and limits</span><span>AI model</span><span>Your data and tools</span></div>
   <dl>${WHY.slice(3).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
 </div></section>
-<section class="tech" id="technology"><div class="w">
-  <h2 class="reveal">What the technology does for you</h2>
-  <dl class="tlist reveal">${TECH.map(([a, b, c]) => `<div><dt>${a}</dt><dd>${c}</dd><dd class="names">${b}</dd></div>`).join('')}</dl>
-</div></section>
 ${close}` }));
 
-urls.push(layout({ path: 'projects.html', title: `All projects | ${SITE.name}`, desc: 'AI agents, assistants, web apps and prototypes by Wasim Bashir. Each one says what it is and what it cannot do.',
-  body: `${head('All projects', 'Each project says what it is: a system in use, a demo or a browser prototype. Studio work is marked as such.')}
+urls.push(layout({ path: 'solutions.html', title: `Solutions | ${SITE.name}`, desc: 'Systems we can build: AI teams, assistants, document processing, business platforms, data and real-time software.', styles: ['home.css'], scripts: '\n<script type="module" src="lab/netcode-view.js"></script>',
+  body: `${head('Solutions', 'What we can design and build, how it works and where it helps. These are illustrative solutions, not client references. Each page also names what we can show today.')}
+<section class="projects"><div class="w"><div class="cards">${SOLUTIONS.map((s) => card(s)).join('\n  ')}</div></div></section>
+<section class="tint" id="range"><div class="w"><h2>The full range</h2><ul class="range-list">${RANGE.map(([name, text, id]) => `<li><a href="solutions/${id}.html">${name}</a><span>${text}</span></li>`).join('')}</ul></div></section>
+${close}` }));
+
+mkdirSync(new URL('solutions/', import.meta.url), { recursive: true });
+SOLUTIONS.forEach((s, i) => {
+  const next = SOLUTIONS[(i + 1) % SOLUTIONS.length], team = s.id === 'ai-teams';
+  urls.push(layout({ path: `solutions/${s.id}.html`, title: `${s.title} | ${SITE.name}`, desc: s.short, styles: ['home.css'], scripts: team ? '\n<script type="module" src="{r}lab/orchestra.js"></script>' : '',
+    data: { '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.short, provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.url } },
+    body: `<section class="phead"><div class="w"><p class="crumbs"><a href="{r}index.html">Home</a> / <a href="{r}solutions.html">Solutions</a> / <span aria-current="page">${s.title}</span></p><h1>${s.title}</h1><p class="lead">${s.lead}</p><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(s.title)}">Discuss this solution</a><a class="btn ghost" href="#shown">What we can show today</a></p></div></section>
+<section><div class="w two"><div><h2>The business problem</h2><p>${s.problem}</p></div><div><h2>What we can build</h2><p>${s.build}</p></div></div></section>
+<section class="tint" id="how"><div class="w"><h2>${team ? 'Follow a request through the system' : 'How it works'}</h2>${team ? orchestra() : `<ol class="arch">${s.flow.map(([a, b], n) => `<li${n === s.branch[0] ? ' class="fork"' : ''}><b>${a}</b><span>${b}</span>${n === s.branch[0] ? `<em><b>${s.branch[1]}</b>${s.branch[2]}</em>` : ''}</li>`).join('')}</ol>`}</div></section>
+<section><div class="w"><h2>System architecture</h2><p>Typical parts. The final design depends on your systems, data and rules.</p><ol class="layers">${s.layers.map(([name, parts]) => `<li><h3>${name}</h3><ul>${li(parts)}</ul></li>`).join('')}</ol></div></section>
+<section class="tint"><div class="w"><h2>Engineering decisions that matter</h2><dl class="uses">${s.decisions.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
+<section><div class="w two"><div><h2>What it can do</h2><ul class="ticks">${li(s.can)}</ul></div><div><h2>What it can bring</h2><ul class="ticks">${li(s.value)}</ul><h3 class="opt">Possible technology</h3><ul class="chips">${li(s.stack)}</ul></div></div></section>
+<section class="tint"><div class="w"><h2>Adapted to different businesses</h2><dl class="uses">${s.fits.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
+<section id="shown"><div class="w two mid"><div><h2>What we can show today</h2><p>${s.shown.text}</p><ul class="shown">${s.shown.links.map(([name, href]) => `<li><a href="{r}${href}">${name}</a></li>`).join('')}</ul></div>${s.shown.img ? `<figure class="shot"><img src="{r}img/${s.shown.img[0]}" width="${s.shown.img[1]}" height="${s.shown.img[2]}" loading="lazy" alt="${s.shown.img[3]}"><figcaption>One task in our own workspace, from request to approval.</figcaption></figure>` : `<div class="honest"><h3>Private work</h3><p>Some of our work is private and does not appear here. We can discuss the approach in a call without sharing anybody’s confidential details.</p></div>`}</div>
+<div class="w"><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(s.title)}">Talk about your version</a><a class="btn ghost" href="${next.id}.html">Next: ${next.title}</a></p></div></section>` }));
+});
+
+urls.push(layout({ path: 'projects.html', title: `Reference work | ${SITE.name}`, desc: 'Systems, demos and prototypes that we can show openly. Each one says what it is and what it cannot do.',
+  body: `${head('Reference work', 'Small, open examples of parts we build into larger systems. Each one says what it is: a system in use, a demo or a browser prototype. Private work is not shown.')}
 <section class="work"><div class="w"><div class="more2">${CASES.map((c) => `<article class="reveal">${c.img ? `<img src="img/${c.img[0]}" width="${c.img[1]}" height="${c.img[2]}" loading="lazy" alt="${c.img[3]}">` : ''}<div><h4><a href="work/${c.id}.html">${c.title}</a></h4><p class="industry">${c.type}</p><p>${c.lead}</p></div></article>`).join('')}</div>
   ${WORK.map((w) => `<article class="case reveal"><div class="info">${status(w)}<h3><a href="work/${w.id}.html">${w.title}</a></h3><p class="industry">${w.industry}</p><p>${w.problem}</p><p class="sol">${w.solution}</p><p class="actions"><a class="btn small" href="work/${w.id}.html">${w.id === 'support' ? 'View the case study' : 'Try the prototype'}</a></p></div><div class="view">${w.visual}</div></article>`).join('\n  ')}
   <h3 class="sub reveal">More of our engineering</h3>
@@ -157,16 +178,16 @@ ${close}` }));
 
 for (const c of CASES) urls.push(layout({ path: `work/${c.id}.html`, title: `${c.title} | ${SITE.name}`, desc: c.lead,
   styles: c.demo ? ['home.css'] : [], scripts: c.demo ? '\n<script type="module" src="{r}lab/netcode-view.js"></script>' : '',
-  body: `<section class="phead"><div class="w">${crumbs('Projects', 'projects', c.title)}${status(c)}<h1>${c.title}</h1><p class="lead">${c.lead}</p><dl class="meta"><div><dt>Project type</dt><dd>${c.type}</dd></div></dl></div></section>
-<section><div class="w two"><div><h2>The problem</h2><p>${c.problem}</p></div><div><h2>My approach</h2><p>${c.approach}</p></div></div></section>
+  body: `<section class="phead"><div class="w">${crumbs('Reference work', 'projects', c.title)}${status(c)}<h1>${c.title}</h1><p class="lead">${c.lead}</p><dl class="meta"><div><dt>Project type</dt><dd>${c.type}</dd></div></dl></div></section>
+<section><div class="w two"><div><h2>The problem</h2><p>${c.problem}</p></div><div><h2>Our approach</h2><p>${c.approach}</p></div></div></section>
 <section class="tint" id="demo"><div class="w">${c.demo ? `<h2>Hide the delay</h2>${netcode(true)}` : `<figure class="shot"><img src="{r}img/${c.img[0]}" width="${c.img[1]}" height="${c.img[2]}" alt="${c.img[3]}"><figcaption>${c.caption}</figcaption></figure>`}</div></section>
 <section><div class="w two"><div><h2>${c.demo ? 'Where I did this' : 'What it does'}</h2><ul class="ticks">${li(c.features)}</ul></div><div><h2>Technology</h2><dl class="techs">${c.tech.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>
-<section class="tint"><div class="w"><h2>Good to know</h2><p>${c.limits}</p><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(c.title)}">Talk about something similar</a><a class="btn ghost" href="{r}projects.html">All projects</a></p></div></section>` }));
+<section class="tint"><div class="w"><h2>Good to know</h2><p>${c.limits}</p><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(c.title)}">Talk about something similar</a><a class="btn ghost" href="{r}projects.html">All reference work</a></p></div></section>` }));
 
 WORK.forEach((w, i) => {
   const next = WORK[(i + 1) % WORK.length];
   urls.push(layout({ path: `work/${w.id}.html`, title: `${w.title} | ${SITE.name}`, desc: w.solution, scripts: w.id === 'support' ? '' : '\n<script type="module" src="{r}demos.js"></script>',
-    body: `<section class="phead"><div class="w">${crumbs('Projects', 'projects', w.title)}${status(w)}<h1>${w.title}</h1><p class="lead">${w.lead}</p><dl class="meta"><div><dt>Industry</dt><dd>${w.industry}</dd></div><div><dt>Project type</dt><dd>${w.status[1]}, not client work</dd></div></dl></div></section>
+    body: `<section class="phead"><div class="w">${crumbs('Reference work', 'projects', w.title)}${status(w)}<h1>${w.title}</h1><p class="lead">${w.lead}</p><dl class="meta"><div><dt>Industry</dt><dd>${w.industry}</dd></div><div><dt>Project type</dt><dd>${w.status[1]}, not client work</dd></div></dl></div></section>
 <section><div class="w two"><div><h2>The business problem</h2><p>${w.problem}</p></div><div><h2>Our approach</h2><p>${w.solution}</p></div></div></section>
 <section class="tint" id="demo"><div class="w"><h2>${w.demoTitle}</h2>${w.demo}</div></section>
 <section><div class="w"><h2>How the system is built</h2>
@@ -180,7 +201,7 @@ urls.push(layout({ path: 'about.html', title: `About | ${SITE.name}`, desc: 'AI 
   body: `<section class="phead"><div class="w">${crumbs('About', 'why', 'About us').replace(/ \/ <a[^>]*>About<\/a>/, '')}<h1>We engineer intelligent systems that solve real business problems.</h1><p class="lead">The work is led by ${SITE.name}, a software engineer with 12+ years of experience. You talk directly to the person who builds your system.</p></div></section>
 <section><div class="w two"><div><h2>Where the experience comes from</h2><p>Most of those years went into online multiplayer software. Many people are connected at once, and they notice every failure. That work taught us to ask one question first: what happens when this part stops working?</p></div><div><h2>Why it matters for AI</h2><p>An AI demo is easy. A dependable service needs limits, tests and a plan for wrong answers. We build those from the start, and people stay in charge of payments, contracts and complaints.</p></div></div></section>
 <section class="tint"><div class="w"><h2>What colleagues say</h2>${quotes}</div></section>
-<section><div class="w two"><div><h2>How we talk about our work</h2><p>Every project on this site has a label: working system or prototype. We do not show client names, results or reviews that we cannot prove.</p></div><div><h2>Where we are</h2><p>Based in France, working remotely in English.</p><p><a href="${SITE.linkedin}">LinkedIn</a> · <a href="${SITE.github}">GitHub</a> · <a href="${SITE.upwork}">Upwork</a></p></div></div></section>
+<section><div class="w two"><div><h2>How we talk about our work</h2><p>Every project on this site has a label: working system or prototype. We do not show client names, results or reviews that we cannot prove.</p></div><div><h2>Where we are</h2><p>Based in France, working remotely in English and French.</p><p><a href="${SITE.linkedin}">LinkedIn</a> · <a href="${SITE.github}">GitHub</a> · <a href="${SITE.upwork}">Upwork</a></p></div></div></section>
 ${close}` }));
 
 const live = Boolean(SITE.contactEndpoint);
@@ -191,7 +212,7 @@ urls.push(layout({ path: 'contact.html', title: `Discuss your project | ${SITE.n
   <div class="field"><label for="f-email">Business email</label><input id="f-email" name="Email" type="email" autocomplete="email" maxlength="200" required></div>
   <div class="field"><label for="f-company">Company (optional)</label><input id="f-company" name="Company" autocomplete="organization" maxlength="150"></div>
   <div class="field"><label for="f-budget">Estimated budget (optional)</label><select id="f-budget" name="Budget"><option value="">Not sure yet</option><option>Under $500</option><option>$500 to $2,000</option><option>$2,000 to $10,000</option><option>Over $10,000</option></select></div>
-  <div class="field wide"><label for="f-topic">What do you need help with?</label><select id="f-topic" name="Topic" required><option value="">Please choose</option>${SERVICES.map((s) => `<option>${s.title}</option>`).join('')}<option>Something else</option></select></div>
+  <div class="field wide"><label for="f-topic">What do you need help with?</label><select id="f-topic" name="Topic" required><option value="">Please choose</option><optgroup label="Solutions">${SOLUTIONS.map((s) => `<option>${s.title}</option>`).join('')}</optgroup><optgroup label="Services">${SERVICES.map((s) => `<option>${s.title}</option>`).join('')}</optgroup><option>Something else</option></select></div>
   <div class="field wide"><label for="f-details">Project description</label><textarea id="f-details" name="Description" rows="6" maxlength="4000" required></textarea></div>
   <div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn wide">${live ? 'Send your message' : 'Write the email'}</button>

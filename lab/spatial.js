@@ -28,7 +28,7 @@ function box([x, y, z], [w, h, d]) {
 const knot = (s) => { const r = 0.52 + 0.2 * Math.cos(3 * s); return [r * Math.cos(2 * s) * 1.25, r * Math.sin(2 * s) * 1.25, 0.26 * Math.sin(3 * s)]; };
 
 export const OBJECTS = {
-  ai: { at: [0, 1.12, 0.3], tint: [0.96, 0.62, 0.04], spin: 0.25, text: 'An agent with limits: it suggests, checks test it, a person approves.', link: 'work/ai-team.html', mesh: () => [...ball(2).map((t) => t.map((p) => p.map((x) => x * 0.72))), ...tube((s) => [1.08 * Math.cos(s), 0.28 * Math.sin(s), 1.08 * Math.sin(s)], 0.022, 72, 6), ...ball(1).map((t) => t.map((p) => [p[0] * 0.1 + 1.08, p[1] * 0.1, p[2] * 0.1]))] },
+  ai: { at: [0, 1.12, 0.3], tint: [0.96, 0.62, 0.04], spin: 0.25, text: 'An agent with limits: it suggests, checks test it, a person approves.', link: 'solutions/ai-teams.html', mesh: () => [...ball(2).map((t) => t.map((p) => p.map((x) => x * 0.72))), ...tube((s) => [1.08 * Math.cos(s), 0.28 * Math.sin(s), 1.08 * Math.sin(s)], 0.022, 72, 6), ...ball(1).map((t) => t.map((p) => [p[0] * 0.1 + 1.08, p[1] * 0.1, p[2] * 0.1]))] },
   game: { at: [2.3, 1.05, -0.9], tint: [0.45, 0.47, 1], spin: 0.4, text: 'Real-time worlds: the server decides, every player sees smooth movement.', link: 'work/multiplayer.html', mesh: () => tube(knot, 0.15, 120, 10) },
   web: { at: [-2.35, 1.0, -0.7], tint: [0.72, 0.76, 0.86], spin: -0.2, text: 'Web systems in layers: interface, API, rules and data.', link: 'work/back-office.html', mesh: () => [0, 1, 2, 3].flatMap((i) => [...box([0, -0.66 + i * 0.42, 0], [1.25 - i * 0.12, 0.14, 1.25 - i * 0.12]), ...(i < 3 ? [[-1, -1], [1, -1], [-1, 1], [1, 1]].flatMap(([a, b]) => box([a * 0.4, -0.45 + i * 0.42, b * 0.4], [0.04, 0.28, 0.04])) : [])]) },
 };

@@ -1,4 +1,4 @@
-/* Design tokens of the three themes, and the switcher. Components use only these variables. */
+/* Design tokens of the five themes, and the switcher. Components use only these variables. */
 @font-face { font-family: Geist; src: url(fonts/geist.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Inter; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
@@ -20,6 +20,28 @@
   --signal: linear-gradient(90deg, var(--accent), var(--accent2));
   --font: Geist, system-ui, sans-serif; --display: Geist, system-ui, sans-serif; --weight: 560; --track: -.035em; --label: var(--mono);
   --r: 6px; --r2: 4px; --pill: 4px; --speed: .28s; --ease: var(--spring); --surface: var(--card); --blur: none; --lift: none;
+}
+[data-theme=glass] {
+  color-scheme: dark;
+  --bg: #08182A; --bg2: rgba(4, 14, 26, .38); --card: rgba(14, 34, 54, .56); --raise: rgba(120, 170, 200, .2); --sunk: rgba(3, 12, 23, .5); --grid: rgba(255, 255, 255, .1);
+  --line: rgba(255, 255, 255, .16); --line2: rgba(255, 255, 255, .3); --field: #8FA6BA; --text: #F6FBFF; --soft: #DCE7F0; --mute: #BFCEDB; --shadow: #00000080;
+  --accent: #8EF0DC; --accent2: #FF9EBB; --accent3: #8EF0DC; --link: #A5F5E5; --good: #7FEBB4; --bad: #FFB3AD;
+  --btn: #F2FBFF; --btn-ink: #082033; --btn-hover: #A5F5E5; --btn-hover-ink: #082033;
+  --signal: linear-gradient(90deg, var(--accent), var(--accent2));
+  --font: Geist, system-ui, sans-serif; --display: Geist, system-ui, sans-serif; --weight: 560; --track: -.035em; --label: Geist, system-ui, sans-serif;
+  --r: 20px; --r2: 13px; --pill: 99px; --speed: .4s; --ease: cubic-bezier(.2, .8, .2, 1); --surface: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 45%), var(--card); --blur: blur(22px) saturate(1.5);
+  --lift: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 0 24px rgba(255, 255, 255, .04), 0 24px 50px -28px #000c;
+}
+[data-theme=clay] {
+  color-scheme: light;
+  --bg: #DCE6EC; --bg2: #D3DFE6; --card: #E8EFF3; --raise: #F3F7F9; --sunk: #F3F7F9; --grid: #C3D1DA;
+  --line: #C6D3DB; --line2: #B3C3CD; --field: #6E8290; --text: #1B2833; --soft: #34444F; --mute: #4C5D69; --shadow: #7F96A477;
+  --accent: #3455C9; --accent2: #EE7752; --accent3: #3455C9; --link: #2A47B0; --good: #0A6B45; --bad: #A82A1D;
+  --btn: #3455C9; --btn-ink: #fff; --btn-hover: #2845AF; --btn-hover-ink: #fff;
+  --signal: linear-gradient(90deg, var(--accent), var(--accent2));
+  --font: Geist, system-ui, sans-serif; --display: Geist, system-ui, sans-serif; --weight: 680; --track: -.04em; --label: Geist, system-ui, sans-serif;
+  --r: 26px; --r2: 16px; --pill: 99px; --speed: .3s; --ease: var(--spring); --surface: var(--card); --blur: none;
+  --lift: inset 3px 3px 7px #ffffffd9, inset -5px -6px 12px #a3b7c45c, 10px 14px 28px -8px #7f96a48c;
 }
 [data-theme=spatial] {
   color-scheme: dark;
@@ -49,6 +71,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--weight); letter-spa
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 [data-theme=shader] body::before { background: radial-gradient(circle at 1px 1px, var(--grid) 1.2px, transparent 1.6px) 0 0 / 22px 22px; }
 [data-theme=shader] body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--glow); transition: --glow .6s; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--accent) 75%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px; mask-image: radial-gradient(260px circle at var(--mx, 50vw) var(--my, 30vh), #000, transparent); }
+[data-theme=glass] body::before { inset: -40px; background: radial-gradient(44vw 56vh at calc(12% + var(--dx, 0) * 26px) calc(18% + var(--dy, 0) * 26px), #0A565B, transparent), radial-gradient(42vw 60vh at calc(92% - var(--dx, 0) * 30px) calc(42% - var(--dy, 0) * 30px), #7C2E55, transparent), radial-gradient(46vw 50vh at calc(38% + var(--dx, 0) * 20px) 104%, #6B4A1C, transparent), linear-gradient(#08182A, #0A2036); }
 [data-theme=spatial] body::before { background: radial-gradient(46vw 60vh at calc(78% + var(--dx, 0) * 24px) calc(12% + var(--dy, 0) * 24px), #6366F133, transparent), radial-gradient(40vw 50vh at calc(14% - var(--dx, 0) * 18px) calc(86% - var(--dy, 0) * 18px), #F59E0B21, transparent), linear-gradient(#15171c, #0e0f12); }
 [data-theme=blueprint] body::before { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 100%; }
 
@@ -58,8 +81,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .dock label span { overflow: hidden; max-width: 11em; transition: max-width .45s var(--ease), opacity .25s; }
 @media (min-width: 621px) { .dock label { transition: color .2s, padding .3s, gap .3s; } .dock.compact:not(:hover, :focus-within) label { gap: 0; padding: 5px; } .dock.compact:not(:hover, :focus-within) span:not(.thumb) { max-width: 0; opacity: 0; } }
 .dock legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.dock > div { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
-.dock .thumb { position: absolute; inset: 0 auto 0 0; width: calc(100% / 3); border-radius: var(--r); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .7s var(--spring); }
+.dock > div { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+.dock .thumb { position: absolute; inset: 0 auto 0 0; width: 20%; border-radius: var(--r); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .7s var(--spring); }
 .dock label { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: var(--r); cursor: pointer; font: 550 14px/1.2 var(--label); color: var(--mute); white-space: nowrap; transition: color .2s; }
 .dock label:hover, .dock label:has(:checked) { color: var(--text); }
 .dock label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
@@ -79,13 +102,17 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @keyframes plot { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 .foot { padding-bottom: 112px; }
-@media (max-width: 620px) { .dock { width: calc(100% - 24px); max-width: 420px; } .dock label { flex-direction: column; gap: 4px; padding: 6px 2px 7px; font-size: 11.5px; letter-spacing: -.02em; } }
+@media (max-width: 620px) { .dock { width: calc(100% - 24px); max-width: 420px; } .dock label { flex-direction: column; gap: 4px; padding: 6px 2px 7px; font-size: 12px; letter-spacing: -.02em; } }
 @media (prefers-reduced-motion: reduce) { .theming::view-transition-new(root) { animation: none !important; } }
 
 /* Theme differences on the inner pages */
 [data-theme=blueprint] .phead { background: none; }
 [data-theme=blueprint] .phead h1 { max-width: 22ch; }
 [data-theme=blueprint] .final::before { display: none; }
-[data-theme=spatial] :is(.demo, .sgrid, .case, #contact, .arch li, .dock) { backdrop-filter: var(--blur); box-shadow: var(--lift); }
+:is([data-theme=spatial], [data-theme=glass], [data-theme=clay]) :is(.demo, .sgrid, .case, #contact, .arch li, .layers > li, .tg, .orch, .dock) { backdrop-filter: var(--blur); box-shadow: var(--lift); }
 [data-theme=blueprint] :is(.crumbs, .meta dt, .industry, .status) { font-family: var(--mono); font-size: 14px; }
 [data-theme=blueprint] .btn { box-shadow: none; }
+[data-theme=clay] .btn { box-shadow: inset 2px 3px 5px #ffffff59, inset -3px -4px 8px #0f1f6066, 5px 8px 16px -6px #5b718099; } [data-theme=clay] .btn.ghost { background: var(--card); border-color: transparent; box-shadow: inset 2px 2px 5px #fff, inset -3px -4px 8px #a3b7c45c, 5px 8px 16px -6px #7f96a48c; } [data-theme=clay] .btn:active { transform: scale(.97); }
+[data-theme=clay] :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { box-shadow: inset 3px 3px 7px #a3b7c470, inset -2px -2px 5px #fff; }
+[data-theme=glass] .btn { border-radius: 99px; } [data-theme=glass] .btn.ghost { backdrop-filter: var(--blur); }
+[data-theme=clay] .dock { background: var(--card); }

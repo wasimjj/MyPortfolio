@@ -3,7 +3,9 @@ import { runPipeline } from './pipeline.js';
 import { start as startNet } from './netcode-view.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const root = document.documentElement, theme = () => root.dataset.theme;
+const root = document.documentElement;
+// Shader, Glass and Clay share one scene, which draws the shape in the material of the theme.
+const theme = () => ({ glass: 'shader', clay: 'shader' })[root.dataset.theme] ?? root.dataset.theme;
 bindRanges(document);
 
 // --- Hero scenes: each loads when its theme is first used ---
@@ -32,16 +34,29 @@ const loaders = {
   },
 };
 const engine = $('[data-t=engine]');
+const tries = {};
 async function scene() {
   const name = theme();
-  if (name in loaders && !(name in scenes)) {
-    scenes[name] = null;
-    const box = $(`[data-scene=${name}]`), canvas = $('canvas', box);
-    try { scenes[name] = await loaders[name](canvas); } catch (error) { console.warn('Hero scene not available:', error); }
-    if (scenes[name]) { add(canvas, scenes[name], () => theme() === name && !box.classList.contains('failed')); canvas.addEventListener('webglcontextlost', () => { box.classList.add('failed'); scenes[name] = null; label(); }); }
-    else box.classList.add('failed');
-  }
+  if (name in loaders && !(name in scenes)) await load(name);
   label();
+}
+async function load(name) {
+  scenes[name] = null;
+  const box = $(`[data-scene=${name}]`), canvas = $('canvas', box);
+  let gone = false;
+  // The graphics driver can drop a picture, for example after sleep. A fresh canvas then gets up to three more chances.
+  const again = () => {
+    if (gone) return; gone = true; scenes[name] = null; box.classList.add('failed'); label();
+    tries[name] = (tries[name] ?? 0) + 1;
+    if (tries[name] <= 3) setTimeout(() => { canvas.replaceWith(canvas.cloneNode()); load(name); }, 400 * tries[name]);
+  };
+  canvas.addEventListener('webglcontextlost', again);
+  let draw = null;
+  try { draw = await loaders[name](canvas); } catch (error) { console.warn('Hero scene not available:', error); }
+  if (!draw) return again();
+  if (gone) return;
+  scenes[name] = draw; box.classList.remove('failed'); label();
+  add(canvas, draw, () => theme() === name && scenes[name] === draw);
 }
 // Without WebGL the drawing takes the place of the scene.
 const label = () => { const name = theme(), ok = Boolean(scenes[name]); root.classList.toggle('no-gl', name in loaders && $(`[data-scene=${name}]`).classList.contains('failed')); engine.textContent = ok ? 'WebGL 2' : 'SVG'; };
@@ -185,22 +200,3 @@ const sample = (key) => { text.value = samples[key]; $$('[data-sample]').forEach
 $('.picks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) sample(b.dataset.sample); });
 text.addEventListener('input', () => $$('[data-sample]').forEach((b) => b.setAttribute('aria-pressed', text.value === samples[b.dataset.sample])));
 clear();
-
-// --- Skills: lines lead from the chosen skill to the projects behind it ---
-const graph = $('.graph'), svg = $('svg', graph), skills = $$('[data-proof]', graph), proofs = $$('[data-key]', graph);
-let chosen = skills[0];
-function connect() {
-  const g = graph.getBoundingClientRect(), a = chosen.getBoundingClientRect(), keys = chosen.dataset.proof.split(' ');
-  proofs.forEach((p) => p.classList.toggle('on', keys.includes(p.dataset.key)));
-  if (getComputedStyle(svg).display === 'none') return;
-  const x1 = a.right - g.x, y1 = a.y + a.height / 2 - g.y;
-  svg.replaceChildren(...keys.flatMap((k) => {
-    const b = proofs.find((p) => p.dataset.key === k).getBoundingClientRect(), x2 = b.x - g.x, y2 = b.y + b.height / 2 - g.y, m = (x1 + x2) / 2;
-    return ['wire', 'draw'].map((name) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('class', name); p.setAttribute('pathLength', 100); p.setAttribute('d', `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`); return p; });
-  }));
-}
-const choose = (b) => { chosen = b; skills.forEach((s) => s.setAttribute('aria-pressed', s === b)); $('.tools-out p').textContent = b.dataset.tools; connect(); };
-skills.forEach((b) => { b.addEventListener('click', () => choose(b)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && b !== chosen) choose(b); }); });
-choose(chosen);
-new ResizeObserver(connect).observe(graph);
-addEventListener('themechange', () => requestAnimationFrame(connect)); document.fonts?.ready.then(connect);

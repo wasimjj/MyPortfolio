@@ -29,5 +29,5 @@ export function start(canvas) {
 }
 
 // On its own page this file also runs the demo.
-const alone = document.querySelector('.net.full canvas');
+const alone = document.querySelector('.net.full canvas') ?? (document.querySelector('.hero') ? null : document.querySelector('[data-net]'));
 if (alone) import('./loop.js').then(({ add, bindRanges }) => { bindRanges(alone.closest('.net')); add(alone, start(alone)); });
