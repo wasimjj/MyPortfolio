@@ -152,9 +152,9 @@ export const EVIDENCE = [
 // From the CV. The current employer is left out on purpose.
 export const EXPERIENCE = [
   ['2024 to 2025', 'Université Marie et Louis Pasteur, France', 'Interactive visitor application with live weather and 360° images'],
-  ['2024', 'iBLOXX Studios, United Arab Emirates', 'StrayShot: online modes and the database design for inventory and progress'],
+  ['2024', 'iBLOXX Studios, United Arab Emirates', 'StrayShot: online modes and the database design for inventory and progress', ['StrayShot on the Epic Games Store', 'https://store.epicgames.com/p/strayshot-2ad9a8']],
   ['2023 to 2024', 'Magic Media, remote', 'Real-time sessions for students and teachers, with reconnection'],
-  ['2020 to 2023', 'Avrioc, United Arab Emirates', 'MyWhoosh cycling platform: live data and server communication in several languages'],
+  ['2020 to 2023', 'Avrioc, United Arab Emirates', 'MyWhoosh cycling platform: live data and server communication in several languages', ['MyWhoosh website', 'https://mywhoosh.com']],
   ['2012 to 2019', 'Big Wolf / Nybble Tech and Black Sprite, Pakistan', 'Software and game development with Unity'],
 ];
 
@@ -163,4 +163,13 @@ export const NEXT = [
   ['We talk about it', 'We ask questions and say openly if software is not the answer.'],
   ['You get a written plan', 'What we would build first, what it includes and what it costs. Then you decide.'],
   ['You test a small first version', 'With your own examples. We extend it once it proves useful.'],
+];
+
+// Our own mobile games. Clips are cut from our own recordings, without sound. [clip, name, what the player does, Google Play id]
+export const GAMES = [
+  ['aliens', 'Find & Catch Alien', 'Scan the crowd, find the hidden aliens', 'com.dgs.find.the.aliens'],
+  ['shift', 'Smart Shape Shifting', 'Change shape to fit the road ahead', 'com.blg.shapeshifting'],
+  ['bus', 'Bus Jam Puzzle 3D', 'Send passengers to the right bus', 'com.blg.rcm.match'],
+  ['parking', 'Parking Jam 3D', 'Clear the car park in the right order', 'com.blg.parking.jam'],
+  ['cake', 'Cake Stack 3D', 'Collect, bake and decorate on the run', 'com.dgs.bakery.stack'],
 ];

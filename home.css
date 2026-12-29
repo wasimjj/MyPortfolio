@@ -188,3 +188,6 @@ section { padding-block: clamp(56px, 5.4vw, 84px); }
 .area .art text { display: none; }
 /* Decoration stays beside the headline, never behind the steps */
 .backdrop { bottom: auto; height: 260px; mask-image: linear-gradient(#000 55%, transparent); } [data-theme=blueprint] .backdrop { left: 58%; } [data-theme=clay] .backdrop { mask-image: none; } [data-theme=clay] .backdrop::before { display: none; }
+/* Our own games */
+.games { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 24px; } .shead + .games { margin-top: 0; } .games video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--line2); border-radius: min(var(--r), 18px); background: var(--sunk); } .games h3 { margin-top: 14px; font-size: 18px; } .games p { margin: 4px 0 6px; font-size: 15.5px; line-height: 1.45; color: var(--soft); } .games a { font-size: 15.5px; }
+@media (max-width: 1080px) { .games { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; } .games li { flex: 0 0 min(230px, 64vw); scroll-snap-align: start; } }

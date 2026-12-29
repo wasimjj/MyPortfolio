@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, PROBLEMS, SERVICES, WORK, MORE, STEPS, WHY, QUOTES } from './src/content.mjs';
 import { CASES } from './src/lab.mjs';
 import { SOLUTIONS, RANGE } from './src/solutions.mjs';
-import { homeBody, netcode, orchestra, card, stack, editor, viewport } from './src/home.mjs';
+import { homeBody, netcode, orchestra, card, stack, editor, viewport, games } from './src/home.mjs';
 
 const ICONS = {
   agent: '<circle cx="24" cy="24" r="7"/><path d="M24 4v13M24 31v13M4 24h13M31 24h13"/><circle cx="24" cy="4" r="2.5"/><circle cx="44" cy="24" r="2.5"/><circle cx="24" cy="44" r="2.5"/><circle cx="4" cy="24" r="2.5"/>',
@@ -185,7 +185,7 @@ for (const c of CASES) urls.push(layout({ path: `work/${c.id}.html`, title: `${c
   styles: c.demo ? ['home.css'] : [], scripts: c.demo ? '\n<script type="module" src="{r}lab/netcode-view.js"></script>\n<script type="module" src="{r}lab/viewport.js"></script>' : '',
   body: `<section class="phead"><div class="w">${crumbs('Reference work', 'projects', c.title)}${status(c)}<h1>${c.title}</h1><p class="lead">${c.lead}</p><dl class="meta"><div><dt>Project type</dt><dd>${c.type}</dd></div></dl></div></section>
 <section><div class="w two"><div><h2>The problem</h2><p>${c.problem}</p></div><div><h2>Our approach</h2><p>${c.approach}</p></div></div></section>
-<section class="tint" id="demo"><div class="w">${c.demo ? `<h2>Hide the delay</h2>${netcode(true)}</div></section><section id="view"><div class="w"><h2>Our own 3D view, without an engine</h2><p>Written directly for the graphics card of your browser. Drag to turn it.</p>${viewport()}` : `<figure class="shot"><img src="{r}img/${c.img[0]}" width="${c.img[1]}" height="${c.img[2]}" alt="${c.img[3]}"><figcaption>${c.caption}</figcaption></figure>`}</div></section>
+${c.demo ? `<section id="games"><div class="w"><h2>Our own released games</h2><p>Real recordings, made with Unity. The studio titles below belong to their studios, so we link to them and do not copy their videos.</p>${games('../')}<p class="shown"><a href="https://mywhoosh.com">MyWhoosh website</a> &nbsp; <a href="https://store.epicgames.com/p/strayshot-2ad9a8">StrayShot on the Epic Games Store</a></p></div></section>` : ''}<section class="tint" id="demo"><div class="w">${c.demo ? `<h2>Hide the delay</h2>${netcode(true)}</div></section><section id="view"><div class="w"><h2>Our own 3D view, without an engine</h2><p>Written directly for the graphics card of your browser. Drag to turn it.</p>${viewport()}` : `<figure class="shot"><img src="{r}img/${c.img[0]}" width="${c.img[1]}" height="${c.img[2]}" alt="${c.img[3]}"><figcaption>${c.caption}</figcaption></figure>`}</div></section>
 <section><div class="w two"><div><h2>${c.demo ? 'Where I did this' : 'What it does'}</h2><ul class="ticks">${li(c.features)}</ul></div><div><h2>Technology</h2><dl class="techs">${c.tech.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>
 <section class="tint"><div class="w"><h2>Good to know</h2><p>${c.limits}</p><p class="actions"><a class="btn" href="{r}contact.html?about=${encodeURIComponent(c.title)}">Talk about something similar</a><a class="btn ghost" href="{r}projects.html">All reference work</a></p></div></section>` }));
 
