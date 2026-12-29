@@ -10,6 +10,8 @@ const setMenu = (open) => { nav.classList.toggle('open', open); menu.setAttribut
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 $('#links').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
+// The open menu covers the page, so it closes when the keyboard moves on to something behind it.
+nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && nav.classList.contains('open')) setMenu(false); });
 
 // --- Sections appear once, when they are first reached ---
 const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
