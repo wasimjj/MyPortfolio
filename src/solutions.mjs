@@ -149,8 +149,9 @@ export const EVIDENCE = [
     works: 'App, API, accounts and tutor. You can read the code.', not: 'Our own product, not client work.', stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Kotlin'], links: [['Read the code on GitHub', 'https://github.com/wasimjj/LingoLingo']] },
 ];
 
-// From the CV. The current employer is left out on purpose.
+// From the CV.
 export const EXPERIENCE = [
+  ['Since 2023', 'Xctuality, Singapore, remote', 'Game projects in Unreal Engine and Unity, and performance optimisation', ['Xctuality website', 'https://xctuality.com']],
   ['2024 to 2025', 'Université Marie et Louis Pasteur, France', 'Interactive visitor application with live weather and 360° images'],
   ['2024', 'iBLOXX Studios, United Arab Emirates', 'StrayShot: online modes and the database design for inventory and progress', ['StrayShot on the Epic Games Store', 'https://store.epicgames.com/p/strayshot-2ad9a8']],
   ['2023 to 2024', 'Magic Media, remote', 'Real-time sessions for students and teachers, with reconnection'],
@@ -172,4 +173,11 @@ export const GAMES = [
   ['bus', 'Bus Jam Puzzle 3D', 'Send passengers to the right bus', 'com.blg.rcm.match'],
   ['parking', 'Parking Jam 3D', 'Clear the car park in the right order', 'com.blg.parking.jam'],
   ['cake', 'Cake Stack 3D', 'Collect, bake and decorate on the run', 'com.dgs.bakery.stack'],
+];
+
+// Studio titles. The videos stay on the companies' YouTube channels and are embedded from there, never copied. Each was published while Wasim worked there.
+export const STUDIO = [
+  { video: '57U-QbMRmU8', name: 'Xctuality', when: 'Since 2023', role: 'Game projects in Unreal Engine and Unity, and performance optimisation.', film: '“Ascension” by Xctuality, published by Unreal Engine', site: 'https://xctuality.com' },
+  { video: 'Q4kNVen-4tU', name: 'StrayShot', when: '2024, iBLOXX Studios', role: 'Battle Royale and Team Deathmatch modes, and the database design for inventory and progress.', film: 'Official “Urban Ruins” teaser by StrayShot', site: 'https://www.strayshot.game' },
+  { video: 'HJhwfn1ZuLo', name: 'MyWhoosh', when: '2020 to 2023, Avrioc', role: 'Live data, communication between server and game, and several languages.', film: 'Official “Arabia World” film by MyWhoosh', site: 'https://mywhoosh.com' },
 ];

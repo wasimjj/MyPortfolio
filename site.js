@@ -22,6 +22,15 @@ if (!still && !navigator.connection?.saveData) {
   const watch = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => { if (isIntersecting) target.play().catch(() => {}); else target.pause(); }), { threshold: 0.3 });
   $$('.loop').forEach((v) => watch.observe(v));
 }
+// --- Studio films: the YouTube player loads only after a click. Without scripts the link opens YouTube. ---
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('.yt');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const frame = Object.assign(document.createElement('iframe'), { src: `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0`, title: link.getAttribute('aria-label').replace('Play video: ', ''), allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin' });
+  link.replaceWith(frame);
+  frame.focus();
+});
 document.addEventListener('click', (e) => {
   const play = e.target.closest('.play');
   if (!play) return;

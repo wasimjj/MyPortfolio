@@ -1,5 +1,5 @@
 // Markup of the home page and of the parts it shares with the solution pages. Wording and facts are in solutions.mjs and lab.mjs.
-import { SOLUTIONS, STACK, AREAS, EVIDENCE, EXPERIENCE, NEXT, GAMES } from './solutions.mjs';
+import { SOLUTIONS, STACK, AREAS, EVIDENCE, EXPERIENCE, NEXT, GAMES, STUDIO } from './solutions.mjs';
 import { COLUMNS, SCENARIOS } from '../lab/orchestra.js';
 import { PROBLEMS, STAGES, codeView, appView } from '../lab/studio.js';
 import { SAMPLES } from '../lab/pipeline.js';
@@ -80,6 +80,8 @@ export const viewport = () => `<div class="viewport" data-theme="spatial"><canva
 
 export const games = (up = '') => `<ul class="games">${GAMES.map(([id, name, what, app]) => `<li><video class="loop" src="${up}media/game-${id}.mp4" poster="${up}media/game-${id}.jpg" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="Recording of the game ${attr(name)}"></video><h3>${attr(name)}</h3><p>${what}</p><a href="https://play.google.com/store/apps/details?id=${app}" aria-label="${attr(name)} on Google Play">Google Play</a></li>`).join('')}</ul>`;
 
+export const studioWork = () => `<ul class="titles">${STUDIO.map((s) => `<li><a class="yt" href="https://www.youtube.com/watch?v=${s.video}" data-yt="${s.video}" aria-label="Play video: ${s.film}"><img src="https://i.ytimg.com/vi/${s.video}/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt=""><span aria-hidden="true"></span></a><p class="film">${s.film}</p><h3>${s.name}</h3><p class="cat">${s.when}</p><p>${s.role}</p><a href="${s.site}">${s.name} website</a></li>`).join('')}</ul>`;
+
 const proof = (e) => `<article class="ev"><div class="ev-pic">${e.video ? `<video class="loop" src="media/${e.video[0]}.mp4" poster="media/${e.video[0]}.jpg" width="760" height="800" muted loop playsinline controls preload="none" aria-label="${e.video[1]}"></video>` : `<img src="${e.img[0]}" width="${e.img[1]}" height="${e.img[2]}" loading="lazy" alt="${e.img[3]}">`}</div>
     <div class="ev-text"><p class="cat">${e.kind}</p><h3>${e.title}</h3><p class="ev-problem">${e.problem} ${e.built}</p><dl><div><dt>Works today</dt><dd>${e.works}</dd></div><div><dt>Good to know</dt><dd>${e.not}</dd></div></dl><ul class="chips">${li(e.stack)}</ul><p>${e.links.map(([name, href]) => `<a href="${href}">${name}</a>`).join('')}</p></div></article>`;
 
@@ -108,6 +110,11 @@ export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><d
   <div class="who"><h2>You work directly with the engineer who builds it</h2><p>${SITE.name} leads every project: a senior software engineer with 12+ years of experience, much of it in software that many people use at the same moment. That work taught us to plan for failure first, and it is how we build AI systems today.</p><p class="actions"><a class="btn small ghost" href="${SITE.linkedin}">LinkedIn profile</a><a class="btn small ghost" href="${SITE.github}">GitHub</a></p></div>
   <ol class="jobs" aria-label="Professional experience">${EXPERIENCE.map(([when, where, what, link]) => `<li><span>${when}</span><div><b>${where}</b><p>${what}${link ? `. <a href="${link[1]}">${link[0]}</a>` : ''}</p></div></li>`).join('')}</ol>
   <div class="recs"><h3>Professional recommendations</h3><div>${[QUOTES[1], QUOTES[0]].map(([t, n, role]) => `<figure><blockquote>“${t}”</blockquote><figcaption>${n}, ${role}. Former colleague, <a href="${SITE.linkedin}">LinkedIn</a>, January 2022</figcaption></figure>`).join('')}</div></div>
+</div></section>
+
+<section class="titles-box" id="studios"><div class="w">
+  <header class="shead"><h2>Products Wasim worked on</h2><p>Built by studio teams. The titles and videos belong to their companies and play from YouTube.</p></header>
+  ${studioWork()}
 </div></section>
 
 <section class="played" id="games"><div class="w">

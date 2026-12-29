@@ -15,6 +15,6 @@ Agency website of Wasim Bashir. Hosted on GitHub Pages from the repository root.
 
 - The site speaks as "we", a custom software and AI engineering company. Say that Wasim Bashir leads the work; never state a team size.
 - Every project says what it is (own system, demo, browser prototype, studio work), and never client work that was not.
-- The evidence section says what works and what does not: check it before every change. The current employer is not named on the site.
+- The evidence section says what works and what does not: check it before every change.
 - No invented clients, results, reviews or certifications. Solutions are capabilities, never client references, and each page says what can be shown today. In the technology map a filled item needs a project on this site that uses it. Everything else stays an outline ("offered"), chosen by the CEO on 29 December 2026.
-- Games and real-time work are one of six solutions. Studio titles belong to their studios.
+- Games and real-time work are one of six solutions. Studio titles belong to their studios: embed their official videos, never copy them.
