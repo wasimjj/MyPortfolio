@@ -1,0 +1,91 @@
+/* Design tokens of the three themes, and the switcher. Components use only these variables. */
+@font-face { font-family: Geist; src: url(fonts/geist.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+
+@property --glow { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:root {
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+[data-theme=shader] {
+  color-scheme: dark;
+  --bg: #0A0B0E; --bg2: #0D0F13; --card: #101217; --raise: #181B22; --sunk: #07080A; --grid: #161922;
+  --line: #1D212B; --line2: #323948; --field: #626b80; --text: #F3F4F6; --soft: #C6CAD4; --mute: #8B92A5; --shadow: #000;
+  --accent: #00F0FF; --accent2: #10B981; --accent3: #00F0FF; --link: #6BF3FD; --good: #10B981; --bad: #ff8f8f;
+  --btn: #00F0FF; --btn-ink: #021316; --btn-hover: #8BF8FF; --btn-hover-ink: #021316;
+  --signal: linear-gradient(90deg, var(--accent), var(--accent2));
+  --font: Geist, system-ui, sans-serif; --display: Geist, system-ui, sans-serif; --weight: 560; --track: -.035em; --label: var(--mono);
+  --r: 6px; --r2: 4px; --pill: 4px; --speed: .28s; --ease: var(--spring); --surface: var(--card); --blur: none; --lift: none;
+}
+[data-theme=spatial] {
+  color-scheme: dark;
+  --bg: #111215; --bg2: #15171b; --card: rgba(28, 30, 38, .65); --raise: rgba(58, 62, 80, .6); --sunk: rgba(10, 11, 15, .62); --grid: #22252d;
+  --line: rgba(255, 255, 255, .1); --line2: rgba(255, 255, 255, .2); --field: #787e92; --text: #F5F5F7; --soft: #D0D2DA; --mute: #A3A7B5; --shadow: #000000a0;
+  --accent: #F59E0B; --accent2: #6366F1; --accent3: #6366F1; --link: #FBBF5B; --good: #5fd6a8; --bad: #ff9c8f;
+  --btn: #F59E0B; --btn-ink: #1b1000; --btn-hover: #FFB938; --btn-hover-ink: #1b1000;
+  --signal: linear-gradient(90deg, var(--accent), var(--accent2));
+  --font: Inter, system-ui, sans-serif; --display: Inter, system-ui, sans-serif; --weight: 600; --track: -.04em; --label: Inter, system-ui, sans-serif;
+  --r: 16px; --r2: 12px; --pill: 99px; --speed: .5s; --ease: cubic-bezier(.2, .8, .2, 1); --surface: var(--card); --blur: blur(16px) saturate(1.3);
+  --lift: inset 0 1px 0 rgba(255, 255, 255, .16), 0 24px 60px -24px #000, 0 6px 16px -8px #000;
+}
+[data-theme=blueprint] {
+  color-scheme: light;
+  --bg: #F8F9FA; --bg2: #F1F4F8; --card: #FFFFFF; --raise: #E8EDF4; --sunk: #FFFFFF; --grid: #E2E8F0;
+  --line: #D5DDE8; --line2: #0F172A; --field: #64748B; --text: #0F172A; --soft: #334155; --mute: #526077; --shadow: transparent;
+  --accent: #FF4D00; --accent2: #0F172A; --accent3: #0F172A; --link: #B83700; --good: #0B7A4B; --bad: #B42318;
+  --btn: #0F172A; --btn-ink: #fff; --btn-hover: #FF4D00; --btn-hover-ink: #0F172A;
+  --signal: linear-gradient(var(--accent), var(--accent));
+  --font: Archivo, 'Helvetica Neue', Arial, sans-serif; --display: Archivo, 'Helvetica Neue', Arial, sans-serif; --weight: 720; --track: -.045em; --label: var(--mono);
+  --r: 0px; --r2: 0px; --pill: 2px; --speed: .15s; --ease: ease-out; --surface: var(--card); --blur: none; --lift: none;
+}
+
+h1, h2, h3 { font-family: var(--display); font-weight: var(--weight); letter-spacing: var(--track); }
+
+/* The page behind everything. --mx and --my follow the pointer, written by theme.js. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+[data-theme=shader] body::before { background: radial-gradient(circle at 1px 1px, var(--grid) 1.2px, transparent 1.6px) 0 0 / 22px 22px; }
+[data-theme=shader] body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--glow); transition: --glow .6s; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--accent) 75%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px; mask-image: radial-gradient(260px circle at var(--mx, 50vw) var(--my, 30vh), #000, transparent); }
+[data-theme=spatial] body::before { background: radial-gradient(46vw 60vh at calc(78% + var(--dx, 0) * 24px) calc(12% + var(--dy, 0) * 24px), #6366F133, transparent), radial-gradient(40vw 50vh at calc(14% - var(--dx, 0) * 18px) calc(86% - var(--dy, 0) * 18px), #F59E0B21, transparent), linear-gradient(#15171c, #0e0f12); }
+[data-theme=blueprint] body::before { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 100%; }
+
+/* Switcher */
+.dock { position: fixed; z-index: 30; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0; margin: 0; padding: 5px; border: 1px solid var(--line2); border-radius: calc(var(--r) + 5px); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(16px); box-shadow: 0 16px 40px -16px #0009; view-transition-name: dock; display: none; }
+.js .dock { display: block; width: max-content; }
+.dock label span { overflow: hidden; max-width: 11em; transition: max-width .45s var(--ease), opacity .25s; }
+@media (min-width: 621px) { .dock label { transition: color .2s, padding .3s, gap .3s; } .dock.compact:not(:hover, :focus-within) label { gap: 0; padding: 5px; } .dock.compact:not(:hover, :focus-within) span:not(.thumb) { max-width: 0; opacity: 0; } }
+.dock legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dock > div { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+.dock .thumb { position: absolute; inset: 0 auto 0 0; width: calc(100% / 3); border-radius: var(--r); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .7s var(--spring); }
+.dock label { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: var(--r); cursor: pointer; font: 550 14px/1.2 var(--label); color: var(--mute); white-space: nowrap; transition: color .2s; }
+.dock label:hover, .dock label:has(:checked) { color: var(--text); }
+.dock label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.dock input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+/* Each swatch keeps the colours of its own theme, so it previews what a click gives. */
+.dock svg { width: 38px; height: 28px; flex: none; border-radius: var(--r2); fill: none; stroke-width: 1.5; transition: scale .4s var(--spring); }
+.dock label:hover svg { scale: 1.08; }
+
+/* Switching. The class is only there while the theme changes, so page changes keep their own transition. */
+.theming::view-transition-old(root) { animation: none; z-index: 0; }
+.theming::view-transition-new(root) { z-index: 1; animation: iris .65s cubic-bezier(.6, 0, .2, 1) both; }
+.theming[data-theme=spatial]::view-transition-new(root) { animation: approach .5s cubic-bezier(.2, .8, .2, 1) both; }
+.theming[data-theme=blueprint]::view-transition-new(root) { animation: plot .35s cubic-bezier(.7, 0, .3, 1) both; }
+.theming::view-transition-group(dock) { z-index: 2; }
+@keyframes iris { from { clip-path: circle(0 at var(--cx, 50%) var(--cy, 100%)); } to { clip-path: circle(150vmax at var(--cx, 50%) var(--cy, 100%)); } }
+@keyframes approach { from { opacity: 0; transform: scale(1.04); } }
+@keyframes plot { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+.foot { padding-bottom: 112px; }
+@media (max-width: 620px) { .dock { width: calc(100% - 24px); max-width: 420px; } .dock label { flex-direction: column; gap: 4px; padding: 6px 2px 7px; font-size: 11.5px; letter-spacing: -.02em; } }
+@media (prefers-reduced-motion: reduce) { .theming::view-transition-new(root) { animation: none !important; } }
+
+/* Theme differences on the inner pages */
+[data-theme=blueprint] .phead { background: none; }
+[data-theme=blueprint] .phead h1 { max-width: 22ch; }
+[data-theme=blueprint] .final::before { display: none; }
+[data-theme=spatial] :is(.demo, .sgrid, .case, #contact, .arch li, .dock) { backdrop-filter: var(--blur); box-shadow: var(--lift); }
+[data-theme=blueprint] :is(.crumbs, .meta dt, .industry, .status) { font-family: var(--mono); font-size: 14px; }
+[data-theme=blueprint] .btn { box-shadow: none; }

@@ -12,3 +12,6 @@ Checked on 2026-12-25. The site uses no stock footage or stock photographs.
 | `media/burger-ad.*`, `media/restaurant-ad.*` | Own sample adverts for an invented brand. Pictures: FLUX 3 Image Klein. Movement: Wan 2.2. Sound: generated with own script | Wan 2.2 is Apache 2.0. FLUX 3 Image Klein is reported free for commercial use below $5 million yearly revenue (checked 2026-12-26 in press reports, not in the licence text) |
 | `media/course-ad*` | Own sample advert for an invented brand. Pictures: FLUX 3 Image Klein. Movement: Wan 2.2. Voice: VoxCPM2, synthetic. Sound: generated with own script | Same as the food adverts; VoxCPM2 is Apache 2.0. The people are AI-generated |
 | `fonts/geist.woff2` | Geist | SIL Open Font License, `fonts/LICENSE.txt` |
+| `fonts/inter.woff2` | Inter, The Inter Project Authors, from the npm package `@fontsource-variable/inter` 6.0.1 | SIL Open Font License 1.1, same text |
+| `fonts/archivo.woff2` | Archivo, The Archivo Project Authors, from `@fontsource-variable/archivo` 6.0.1 | SIL Open Font License 1.1, same text |
+| `fonts/jetbrains-mono.woff2` | JetBrains Mono, The JetBrains Mono Project Authors, from `@fontsource-variable/jetbrains-mono` 6.0.1 | SIL Open Font License 1.1, same text |

@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wasimjj.github.io/MyPortfolio/</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/services.html</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/projects.html</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/videos.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/services/ai-agents-automation.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/services/voice-conversational.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/services/custom-ai-software.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/services/data-engineering.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/services/computer-vision.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/services/saas-backend.html</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/work/ai-team.html</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/work/crm-agents.html</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/work/back-office.html</loc></url>
+  <url><loc>https://wasimjj.github.io/MyPortfolio/work/multiplayer.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/work/support.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/work/voice.html</loc></url>
   <url><loc>https://wasimjj.github.io/MyPortfolio/work/workflow.html</loc></url>

@@ -17,28 +17,6 @@ nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e
 const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 $$('.reveal').forEach((el) => seen.observe(el));
 
-// --- Hero: follow one request through the system ---
-const signal = $('.signal');
-if (signal) {
-  const routes = JSON.parse($('#routes').textContent), keys = Object.keys(routes);
-  let current = 0, timer;
-  const show = (key) => {
-    current = keys.indexOf(key);
-    $$('[data-route]', signal).forEach((g) => g.classList.toggle('on', g.dataset.route === key));
-    $$('[data-in]', signal).forEach((b) => b.setAttribute('aria-pressed', b.dataset.in === key));
-    $$('[data-node]', signal).forEach((n) => n.classList.toggle('on', routes[key].nodes.includes(n.dataset.node)));
-    $('.caption').textContent = routes[key].text;
-  };
-  show(keys[0]);
-  const stop = () => { clearInterval(timer); timer = 0; };
-  if (!still) new IntersectionObserver(([e]) => {
-    signal.classList.toggle('run', e.isIntersecting);
-    if (!e.isIntersecting) stop(); else if (!signal.dataset.used && !timer) timer = setInterval(() => show(keys[(current + 1) % keys.length]), 5000);
-  }).observe(signal);
-  // Once a visitor chooses an input, it stays on that input.
-  signal.addEventListener('click', (e) => { const b = e.target.closest('[data-in]'); if (b) { signal.dataset.used = 1; stop(); show(b.dataset.in); } });
-}
-
 // --- Videos: recordings play only while visible; films load on click ---
 if (!still && !navigator.connection?.saveData) {
   const watch = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => { if (isIntersecting) target.play().catch(() => {}); else target.pause(); }), { threshold: 0.3 });
