@@ -1,7 +1,7 @@
 // One animation loop for the whole page. It runs only while something animated is on screen and the tab is open.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const tasks = new Map();
-let frame = 0, last = 0, paused = still.matches, scale = 1, slow = 0, sum = 0, count = 0;
+let frame = 0, last = 0, paused = still.matches, scale = 1, slow = 0, quick = 0, raises = 0, sum = 0, count = 0;
 export const stats = { fps: 0, ms: 0, running: false, onchange: () => {} };
 
 const live = () => [...tasks.values()].filter((t) => t.visible && t.on());
@@ -12,12 +12,16 @@ function step(now) {
   const from = performance.now();
   for (const t of list) t.draw(dt, scale);
   stats.work = performance.now() - from;
-  sum += gap; count++;
+  // A long gap is a page that was loading or in the background, not a slow device.
+  if (gap < 250) { sum += gap; count++; }
   if (sum >= 500) {
     stats.ms = sum / count; stats.fps = Math.round(1000 / stats.ms); sum = count = 0; stats.onchange();
     // Two slow half seconds in a row: draw fewer pixels.
     slow = stats.fps < 40 ? slow + 1 : 0;
-    if (slow > 1 && scale > 0.4) { scale = Math.max(0.4, scale * 0.75); slow = 0; }
+    if (slow > 1 && scale > 0.4) { scale = Math.max(0.4, scale * 0.75); slow = quick = 0; }
+    // Fast again for four seconds: back to sharp, at most twice, so it cannot swing back and forth.
+    quick = stats.fps > 55 && scale < 1 ? quick + 1 : 0;
+    if (quick > 7 && raises < 2) { scale = 1; quick = 0; raises++; }
   }
   frame = requestAnimationFrame(step);
 }

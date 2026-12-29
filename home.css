@@ -127,6 +127,11 @@ section { padding-block: clamp(64px, 7vw, 108px); }
   [data-theme=spatial] .hero > .w { min-height: calc(100vh - 124px); padding-top: 80px; } [data-theme=spatial] .intro { padding: 22px 28px 24px; } [data-theme=spatial] .hero h1 { font-size: 40px; } [data-theme=spatial] .hero .lead { font-size: 17px; margin-top: 12px; } [data-theme=spatial] .roles { margin-top: 14px; gap: 4px 16px; font-size: 14px; } [data-theme=spatial] .hero .actions { margin-top: 18px; } .tools { top: 82px; } .inspector { bottom: 18px; }
   [data-theme=blueprint] .hero > .w { padding-top: 80px; padding-bottom: 14px; gap: 14px 64px; } [data-theme=blueprint] .hero h1 { font-size: clamp(38px, 5.1vw, 78px); } [data-theme=blueprint] .hero .lead { font-size: 17px; } [data-theme=blueprint] .roles { margin-top: 12px; } [data-theme=blueprint] .roles span { padding: 5px 0; } [data-theme=blueprint] .hero .actions { margin-top: 14px; }
 }
+@media (max-height: 700px) and (min-width: 1081px) {
+  .hero > .w { padding-top: 76px; padding-bottom: 12px; } .hero h1 { font-size: 48px; } .hero .actions { margin-top: 18px; } .avail { margin-bottom: 12px; } [data-theme=shader] [data-scene=shader] canvas { height: calc(100vh - 372px); min-height: 220px; }
+  [data-theme=spatial] .hero > .w { padding-top: 76px; } [data-theme=spatial] .intro { padding: 16px 24px 18px; } [data-theme=spatial] .hero h1 { font-size: 35px; } [data-theme=spatial] .hero .avail { margin-bottom: 8px; } [data-theme=spatial] .hero .lead { font-size: 16px; } [data-theme=spatial] .hero .actions { margin-top: 14px; }
+  [data-theme=blueprint] .hero h1 { font-size: 62px; } [data-theme=blueprint] .scene { max-width: 470px; } [data-theme=blueprint] .hero .lead { font-size: 16px; } [data-theme=blueprint] .drawing .sb, [data-theme=blueprint] .drawing .no { font-size: 15px; } [data-theme=blueprint] .drawing .nm { font-size: 21px; }
+}
 @media (max-width: 1180px) { .legend { display: none; } }
 @media (max-width: 1080px) {
   .hero > .w { grid-template-columns: minmax(0, 1fr); gap: 32px; } [data-theme=blueprint] .hero > .w { grid-template-columns: minmax(0, 1fr); } [data-theme=blueprint] .stage { grid-area: 4 / 1; } [data-theme=blueprint] .scene { max-width: 720px; margin: 0; }
