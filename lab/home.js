@@ -1,18 +1,18 @@
 import { add, wake, stats, setPaused, isPaused, bindRanges } from './loop.js';
+import { start as startStudio } from './studio.js';
 import { runPipeline } from './pipeline.js';
 import { start as startNet } from './netcode-view.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
-// Shader, Glass and Clay share one scene, which draws the shape in the material of the theme.
-const theme = () => ({ glass: 'shader', clay: 'shader' })[root.dataset.theme] ?? root.dataset.theme;
+// Shader, Glass and Clay share the AI workspace in the hero.
+const theme = () => ({ shader: 'studio', glass: 'studio', clay: 'studio' })[root.dataset.theme] ?? root.dataset.theme;
 bindRanges(document);
 
 // --- Hero scenes: each loads when its theme is first used ---
 const scenes = {}, objects = { yaw: $('[data-yaw]'), pitch: $('[data-pitch]') };
 const checked = (name) => $(`input[name=${name}]:checked`)?.value;
 const loaders = {
-  shader: async (canvas) => (await import('./shader.js')).start(canvas, $('[data-scene=shader] form')),
   spatial: async (canvas) => {
     const { start, OBJECTS } = await import('./spatial.js');
     const show = () => { const o = OBJECTS[checked('view-obj')]; $('.obj-text').textContent = o.text; $('.obj-link').href = o.link; };
@@ -62,6 +62,7 @@ async function load(name) {
 const label = () => { const name = theme(), ok = Boolean(scenes[name]); root.classList.toggle('no-gl', name in loaders && $(`[data-scene=${name}]`).classList.contains('failed')); engine.textContent = ok ? 'WebGL 2' : 'SVG'; };
 addEventListener('themechange', scene);
 scene();
+add($('.ws'), startStudio($('.ws'), isPaused), () => theme() === 'studio');
 
 // --- Status bar: real values, except the model latency of the demo below ---
 const put = (key, value) => { const el = $(`[data-t=${key}]`); if (el.textContent !== value) el.textContent = value; };

@@ -4,8 +4,8 @@ Agency website of Wasim Bashir. Hosted on GitHub Pages from the repository root.
 
 - `src/content.mjs`: all wording, services, case studies and links. `build.mjs`: page templates.
 - `node build.mjs` writes every `.html` file, `sitemap.xml` and `robots.txt`. Never edit those by hand.
-- Home page: `src/solutions.mjs` (the six solutions, the full range, the technology map), `src/lab.mjs` (reference builds with a page, the hero drawing), `src/home.mjs` (markup), `home.css`, `lab/` (hero scenes, status bar, orchestration walkthrough, node editor, delay demo; rules tested in `lab.test.mjs`). `npm start` shows the site on http://127.0.0.1:4173.
-- Five designs: `themes.css` holds all colours, fonts and shapes for `shader`, `glass`, `clay`, `spatial` and `blueprint`. Glass and Clay share the layout and the shape of Shader; `theme.js` switches them. No fixed colours in the other files, and check every change in all five.
+- Home page: `src/solutions.mjs` (the six solutions, the full range, the technology map), `src/lab.mjs` (reference builds with a page, the hero drawing), `src/home.mjs` (markup), `home.css`, `lab/` (`studio.js`: AI workspace in the hero of Shader, Glass and Clay, `spatial.js`: 3D hero, status bar, orchestration walkthrough, node editor, delay demo; rules tested in `lab.test.mjs`). `npm start` shows the site on http://127.0.0.1:4173.
+- Five designs: `themes.css` holds all colours, fonts and shapes for `shader`, `glass`, `clay`, `spatial` and `blueprint`. Glass and Clay share the layout and the hero of Shader; `theme.js` switches them. No fixed colours in the other files, and check every change in all five.
 - Animations go through `lab/loop.js`, which stops when nothing is visible. Status bar values are measured; simulated ones carry the dashed line.
 - `styles.css`, `site.js` (navigation, videos, contact form), `demos.js` (prototype screens), `demo-logic.js` (their rules, tested with `node --test`).
 - No packages. Add every new asset to `ASSET_LICENSES.md`.

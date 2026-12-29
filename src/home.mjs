@@ -2,6 +2,7 @@
 import { DRAWING } from './lab.mjs';
 import { SOLUTIONS, STACK } from './solutions.mjs';
 import { COLUMNS, SCENARIOS } from '../lab/orchestra.js';
+import { PROBLEMS, STAGES, codeView, appView } from '../lab/studio.js';
 import { SAMPLES } from '../lab/pipeline.js';
 
 const li = (a) => a.map((x) => `<li>${x}</li>`).join('');
@@ -45,6 +46,17 @@ const ART = {
 const art = (s) => s.art === 'net' ? netcode(false) : `<svg class="art" viewBox="0 0 450 240" role="img" aria-label="Diagram: ${attr(s.title)}">${ART[s.art]}</svg>`;
 export const card = (s, up = '') => `<article class="card"><div class="pv">${art(s)}</div><div class="cb"><p class="cat">${s.area}</p><h3><a href="${up}solutions/${s.id}.html">${s.title}</a></h3><p class="what">${s.short}</p><ul class="points">${li(s.points)}</ul><ul class="chips">${li(s.stack)}</ul><span class="go" aria-hidden="true">See the architecture</span></div></article>`;
 
+// Hero workspace: the first problem is part of the page, lab/studio.js plays it and changes to the others.
+const studio = () => { const s = PROBLEMS[0]; return `<div class="ws" data-stage="0">
+      <div class="w-top"><fieldset class="seg"><legend>Business problem</legend>${PROBLEMS.map((p, i) => radio('problem', p.id, p.tab, i === 0)).join('')}</fieldset></div>
+      <p class="w-problem"><span>Problem</span><b>${s.problem}</b></p>
+      <div class="w-main"><div class="w-code" aria-label="What we engineer: the definition of this agent" role="group">${codeView(s)}</div>
+        <div class="w-map"><svg aria-hidden="true"></svg><ul class="w-src">${li(s.sources)}</ul>
+          <div class="w-mid"><p class="w-person">Person approves</p><div class="w-core"><b>AI agent</b><small>${STAGES[0]}</small></div><ul class="w-tools" aria-label="Tools of the agent">${li(s.tools)}</ul></div>
+          <div class="w-app" role="group" aria-label="Result in a business application">${appView(s)}</div></div></div>
+      <div class="w-foot"><p class="w-says">${s.says[0]}</p><button type="button" class="w-play">Pause</button><ol class="w-rail" aria-hidden="true">${li(STAGES)}</ol></div>
+      <p class="w-note">Example data</p></div>`; };
+
 export const orchestra = () => `<div class="orch">
   <div class="o-top"><fieldset class="seg"><legend>Example request</legend>${SCENARIOS.map((s, i) => radio('scenario', s.id, s.label, i === 0)).join('')}</fieldset></div>
   <div class="map"><svg aria-hidden="true"></svg>${COLUMNS.map(([name, list]) => `<div class="o-col"><h3>${name}</h3><ul>${list.map(([k, label]) => `<li data-o="${k}">${label}</li>`).join('')}</ul></div>`).join('')}</div>
@@ -67,13 +79,12 @@ export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><d
   <div class="intro">
     <p class="avail">Available for new projects, Paris area or remote</p>
     <h1>Custom software, <span>with AI built in.</span></h1>
-    <div class="say"><p class="lead">We design and build complete systems around your business: AI agents, automation, backend, data and apps, connected to the tools you already use.</p>
+    <div class="say"><p class="lead">We don’t just use AI tools. We engineer intelligent solutions that solve real business problems, connected to the systems you already use.</p>
     <p class="roles"><span>AI and automation</span><span>Backend and data</span><span>Web, mobile, real-time</span></p>
     <p class="actions"><a class="btn" href="contact.html">Discuss your project</a><a class="btn ghost" href="#work">See what we build</a></p></div>
   </div>
   <div class="stage">
-    <div class="scene" data-scene="shader"><canvas role="img" aria-label="A living shape drawn by a shader. It follows the pointer."></canvas>
-      <form class="params" aria-label="Shader settings">${range('sh-warp', 'Distortion', 0, 100, 1, 46, '%')}${range('sh-bands', 'Contours', 0, 24, 1, 11)}${range('sh-speed', 'Speed', 0, 200, 5, 80, '%')}</form></div>
+    <div class="scene" data-scene="studio">${studio()}</div>
     <div class="scene" data-scene="spatial"><canvas role="img" aria-label="3D view with three objects: AI, game and web engineering. Drag to turn it."></canvas>
       <div class="tools"><fieldset class="seg"><legend>Display</legend>${radio('view-mode', 'lit', 'Rendered', true)}${radio('view-mode', 'wire', 'Wireframe')}</fieldset><fieldset class="seg"><legend>Camera</legend>${radio('view-cam', 'persp', 'Persp.', true)}${radio('view-cam', 'front', 'Front')}${radio('view-cam', 'top', 'Top')}</fieldset></div>
       <div class="inspector"><fieldset class="seg objs"><legend>Selected object</legend>${radio('view-obj', 'ai', 'AI', true)}${radio('view-obj', 'game', 'Game')}${radio('view-obj', 'web', 'Web')}</fieldset>

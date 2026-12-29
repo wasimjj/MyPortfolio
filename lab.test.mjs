@@ -4,6 +4,7 @@ import { runPipeline, SAMPLES } from './lab/pipeline.js';
 import { sample } from './lab/netcode.js';
 import { readFileSync } from 'node:fs';
 import { COLUMNS, SCENARIOS, advance } from './lab/orchestra.js';
+import { PROBLEMS, STAGES, forward, codeView } from './lab/studio.js';
 import { SOLUTIONS, STACK, RANGE } from './src/solutions.mjs';
 
 test('a complete request passes without a person', () => {
@@ -41,4 +42,10 @@ test('every link from a solution or a technology leads to a page that exists', (
     const [file, id] = href.split('#'), html = readFileSync(new URL(file, import.meta.url), 'utf8');
     if (id) assert.ok(html.includes(`id="${id}"`), href);
   }
+});
+test('the hero workspace walks through every step and then asks for the next problem', () => {
+  for (const s of PROBLEMS) { assert.equal(s.says.length, STAGES.length, s.id); assert.equal(s.sources.length, 3); assert.equal(s.tools.length, 3); assert.ok(codeView(s).includes(s.tools[2])); }
+  let state = { stage: 0, time: 0 }; const seen = [0];
+  for (let i = 0; i < 2000 && !state.next; i++) { state = forward(state, 0.05); if (state.stage !== seen.at(-1)) seen.push(state.stage); }
+  assert.deepEqual(seen, [0, 1, 2, 3, 4, 5, 0]);
 });
