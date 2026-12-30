@@ -149,17 +149,6 @@ export const EVIDENCE = [
     works: 'App, API, accounts and tutor. You can read the code.', not: 'Our own product, not client work.', stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Kotlin'], links: [['Read the code on GitHub', 'https://github.com/wasimjj/LingoLingo']] },
 ];
 
-// From the CV and LinkedIn. Only technologies that one of them names for that job.
-export const EXPERIENCE = [
-  { when: 'Since 2023', where: 'Xctuality', place: 'Singapore, remote', did: 'Moved the farming game MetaFarms from Unreal Engine 4.27 to 5, built gameplay and interface features, and managed the Android and iOS test builds.', tech: ['Unreal Engine 5', 'C++', 'Blueprints', 'Android', 'iOS'], link: ['Xctuality website', 'https://xctuality.com'] },
-  { when: '2024 to 2025', where: 'Université Marie et Louis Pasteur', place: 'France', did: 'Built a visitor simulation of the chapel Notre-Dame du Haut with changing weather and 360° images, on a new software architecture.', tech: ['Unreal Engine', 'Software architecture', '3D performance'] },
-  { when: '2024', where: 'iBLOXX Studios', place: 'United Arab Emirates', did: 'StrayShot: built the Battle Royale and Team Deathmatch modes, the database systems for inventory and progress, and matchmaking on cloud servers.', tech: ['Unreal Engine', 'C++', 'AWS GameLift', 'Database design', 'Chaos physics'], link: ['StrayShot website', 'https://www.strayshot.game'] },
-  { when: '2023 to 2024', where: 'Magic Media', place: 'Remote', did: 'Real-time sessions for students and teachers that survive a lost connection.', tech: ['Client and server communication', 'Reconnection'] },
-  { when: '2020 to 2023', where: 'Avrioc', place: 'United Arab Emirates', did: 'MyWhoosh cycling platform: live data, communication between server and game, and several languages. Led the move to dedicated servers.', tech: ['Unreal Engine', 'C++', 'Dedicated servers', 'Live data'], link: ['MyWhoosh website', 'https://mywhoosh.com'] },
-  { when: '2017 to 2019', where: 'Big Wolf Games / Nybble Tech', place: 'Pakistan', did: 'Gameplay programming for mobile games, including Wiz Khalifa’s Weed Farm.', tech: ['Unity', 'Mobile games'], link: ['Weed Farm on the App Store', 'https://apps.apple.com/us/app/wiz-khalifas-weed-farm/id1207493846'] },
-  { when: '2012 to 2017', where: 'Black Sprite', place: 'Pakistan', did: 'Mobile and 3D games, including Traffic Simulator 3D.', tech: ['Unity', '3D games'] },
-];
-
 export const NEXT = [
   ['You write a few lines', 'What happens today, which tools are involved and what goes wrong. No specification needed.'],
   ['We talk about it', 'We ask questions and say openly if software is not the answer.'],

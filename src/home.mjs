@@ -1,5 +1,5 @@
 // Markup of the home page and of the parts it shares with the solution pages. Wording and facts are in solutions.mjs and lab.mjs.
-import { SOLUTIONS, STACK, AREAS, EVIDENCE, EXPERIENCE, NEXT, GAMES, STUDIO } from './solutions.mjs';
+import { SOLUTIONS, STACK, AREAS, EVIDENCE, NEXT, GAMES, STUDIO } from './solutions.mjs';
 import { COLUMNS, SCENARIOS } from '../lab/orchestra.js';
 import { PROBLEMS, STAGES, codeView, appView } from '../lab/studio.js';
 import { SAMPLES } from '../lab/pipeline.js';
@@ -85,7 +85,7 @@ export const studioWork = () => `<ul class="titles">${STUDIO.map((s) => `<li><a 
 const proof = (e) => `<article class="ev"><div class="ev-pic">${e.video ? `<video class="loop" src="media/${e.video[0]}.mp4" poster="media/${e.video[0]}.jpg" width="760" height="800" muted loop playsinline controls preload="none" aria-label="${e.video[1]}"></video>` : `<img src="${e.img[0]}" width="${e.img[1]}" height="${e.img[2]}" loading="lazy" alt="${e.img[3]}">`}</div>
     <div class="ev-text"><p class="cat">${e.kind}</p><h3>${e.title}</h3><p class="ev-problem">${e.problem} ${e.built}</p><dl><div><dt>Works today</dt><dd>${e.works}</dd></div><div><dt>Good to know</dt><dd>${e.not}</dd></div></dl><ul class="chips">${li(e.stack)}</ul><p>${e.links.map(([name, href]) => `<a href="${href}">${name}</a>`).join('')}</p></div></article>`;
 
-export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><div class="w">
+export const homeBody = ({ SITE }) => `<section class="hero" id="top"><div class="w">
   <div class="intro">
     <p class="avail">Available for new projects, Paris area or remote</p>
     <h1>AI-powered software. <span>Built around your business.</span></h1>
@@ -104,13 +104,6 @@ export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><d
 <section class="areas" id="work"><div class="w">
   <header class="shead"><h2>What we can build for you</h2><p>Start with the problem. We choose the technology that fits it. <a href="technology.html">Our full technology range</a></p></header>
   <div class="area-grid">${AREAS.map((a) => `<article class="area"><svg class="art" viewBox="0 0 450 240" aria-hidden="true">${ART[a.art]}</svg><div><h3>${a.name}</h3><p>${a.text}</p><ul>${a.links.map((id) => { const s = SOLUTIONS.find((x) => x.id === id); return `<li><a href="solutions/${id}.html">${s.title}</a></li>`; }).join('')}</ul></div></article>`).join('\n  ')}</div>
-</div></section>
-
-<section class="lead-by" id="experience"><div class="w">
-  <header class="who"><h2>You work directly with the engineer who builds it</h2><div><p>${SITE.name} leads every project: a senior software engineer with 12+ years of experience, much of it in software that many people use at the same moment. That work taught us to plan for failure first, and it is how we build AI systems today.</p><p class="actions"><a class="btn small ghost" href="${SITE.linkedin}">LinkedIn profile</a><a class="btn small ghost" href="${SITE.github}">GitHub</a></p></div></header>
-  <h3 class="jobs-title">Experience in companies</h3>
-  <ol class="jobs">${EXPERIENCE.map((e) => `<li><p class="j-when">${e.when}</p><div><h4>${e.where}</h4><p class="j-place">${e.place}</p></div><div><p>${e.did}</p>${e.link ? `<a href="${e.link[1]}">${e.link[0]}</a>` : ''}</div><ul class="chips" aria-label="Technologies">${li(e.tech)}</ul></li>`).join('')}</ol>
-  <div class="recs"><h3>Professional recommendations</h3><div>${[QUOTES[1], QUOTES[0]].map(([t, n, role]) => `<figure><blockquote>“${t}”</blockquote><figcaption>${n}, ${role}. Former colleague, <a href="${SITE.linkedin}">LinkedIn</a>, January 2022</figcaption></figure>`).join('')}</div></div>
 </div></section>
 
 <section class="technology" id="stack"><div class="w">
