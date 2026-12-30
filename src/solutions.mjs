@@ -125,7 +125,7 @@ export const STACK = [
   ['Databases and data engineering', 'Storage, pipelines and one agreed version', [['PostgreSQL', 'lingo'], ['Redis', 'lingo'], ['SQLite', 'crm'], ['Database design', 'office'], ['ETL and data checks', 'data'], ['MySQL'], ['MongoDB'], ['Vector databases'], ['Query optimization']]],
   ['Infrastructure and deployment', 'From one server to the cloud', [['Docker', 'lingo'], ['Docker Compose', 'lingo'], ['Linux servers', 'lingo'], ['Windows environments', 'team'], ['Self-hosted systems', 'team'], ['AWS GameLift', 'studio'], ['CI/CD'], ['Kubernetes'], ['Scalable cloud architecture']]],
   ['Frontend and applications', 'What your people and customers use', [['Responsive web apps', 'office'], ['Dashboards and admin panels', 'office'], ['Android apps', 'lingo'], ['React'], ['Next.js'], ['Flutter']]],
-  ['Software engineering', 'How the parts become one dependable system', [['System architecture', 'team'], ['Real-time applications', 'quiz'], ['Multiplayer and networking', 'studio'], ['Event-driven workflows', 'team'], ['Business tool integrations', 'team'], ['Physics and simulation', 'studio'], ['Game development', 'studio'], ['Cross-platform apps', 'studio'], ['Microservices']]],
+  ['Software engineering', 'How the parts become one dependable system', [['System architecture', 'team'], ['Real-time applications', 'quiz'], ['Multiplayer and networking', 'studio'], ['Event-driven workflows', 'team'], ['Business tool integrations', 'team'], ['Physics and simulation', 'studio'], ['Game development', 'studio'], ['Unreal Engine', 'studio'], ['Unity', 'studio'], ['Cross-platform apps', 'studio'], ['Microservices']]],
 ].map(([name, note, list]) => ({ name, note, items: list.map(item) }));
 
 // Home page: four areas. Each names the solutions that belong to it.
@@ -149,14 +149,15 @@ export const EVIDENCE = [
     works: 'App, API, accounts and tutor. You can read the code.', not: 'Our own product, not client work.', stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Kotlin'], links: [['Read the code on GitHub', 'https://github.com/wasimjj/LingoLingo']] },
 ];
 
-// From the CV.
+// From the CV and LinkedIn. Only technologies that one of them names for that job.
 export const EXPERIENCE = [
-  ['Since 2023', 'Xctuality, Singapore, remote', 'Game projects in Unreal Engine and Unity, and performance optimisation', ['Xctuality website', 'https://xctuality.com']],
-  ['2024 to 2025', 'Université Marie et Louis Pasteur, France', 'Interactive visitor application with live weather and 360° images'],
-  ['2024', 'iBLOXX Studios, United Arab Emirates', 'StrayShot: online modes and the database design for inventory and progress', ['StrayShot on the Epic Games Store', 'https://store.epicgames.com/p/strayshot-2ad9a8']],
-  ['2023 to 2024', 'Magic Media, remote', 'Real-time sessions for students and teachers, with reconnection'],
-  ['2020 to 2023', 'Avrioc, United Arab Emirates', 'MyWhoosh cycling platform: live data and server communication in several languages', ['MyWhoosh website', 'https://mywhoosh.com']],
-  ['2012 to 2019', 'Big Wolf / Nybble Tech and Black Sprite, Pakistan', 'Software and game development with Unity'],
+  { when: 'Since 2023', where: 'Xctuality', place: 'Singapore, remote', did: 'Moved the farming game MetaFarms from Unreal Engine 4.27 to 5, built gameplay and interface features, and managed the Android and iOS test builds.', tech: ['Unreal Engine 5', 'C++', 'Blueprints', 'Android', 'iOS'], link: ['Xctuality website', 'https://xctuality.com'] },
+  { when: '2024 to 2025', where: 'Université Marie et Louis Pasteur', place: 'France', did: 'Built a visitor simulation of the chapel Notre-Dame du Haut with changing weather and 360° images, on a new software architecture.', tech: ['Unreal Engine', 'Software architecture', '3D performance'] },
+  { when: '2024', where: 'iBLOXX Studios', place: 'United Arab Emirates', did: 'StrayShot: built the Battle Royale and Team Deathmatch modes, the database systems for inventory and progress, and matchmaking on cloud servers.', tech: ['Unreal Engine', 'C++', 'AWS GameLift', 'Database design', 'Chaos physics'], link: ['StrayShot website', 'https://www.strayshot.game'] },
+  { when: '2023 to 2024', where: 'Magic Media', place: 'Remote', did: 'Real-time sessions for students and teachers that survive a lost connection.', tech: ['Client and server communication', 'Reconnection'] },
+  { when: '2020 to 2023', where: 'Avrioc', place: 'United Arab Emirates', did: 'MyWhoosh cycling platform: live data, communication between server and game, and several languages. Led the move to dedicated servers.', tech: ['Unreal Engine', 'C++', 'Dedicated servers', 'Live data'], link: ['MyWhoosh website', 'https://mywhoosh.com'] },
+  { when: '2017 to 2019', where: 'Big Wolf Games / Nybble Tech', place: 'Pakistan', did: 'Gameplay programming for mobile games, including Wiz Khalifa’s Weed Farm.', tech: ['Unity', 'Mobile games'], link: ['Weed Farm on the App Store', 'https://apps.apple.com/us/app/wiz-khalifas-weed-farm/id1207493846'] },
+  { when: '2012 to 2017', where: 'Black Sprite', place: 'Pakistan', did: 'Mobile and 3D games, including Traffic Simulator 3D.', tech: ['Unity', '3D games'] },
 ];
 
 export const NEXT = [
@@ -175,11 +176,10 @@ export const GAMES = [
   ['cake', 'Cake Stack 3D', 'Collect, bake and decorate on the run', 'com.dgs.bakery.stack'],
 ];
 
-// Studio titles. The videos stay on the companies' YouTube channels and are embedded from there, never copied. The first three were published while Wasim worked there.
+// Studio titles. The videos stay on the companies' YouTube channels and are embedded from there, never copied.
 export const STUDIO = [
-  { video: '57U-QbMRmU8', name: 'Xctuality', when: 'Since 2023', role: 'Game projects in Unreal Engine and Unity, and performance optimisation.', film: '“Ascension” by Xctuality, published by Unreal Engine', site: 'https://xctuality.com' },
+  { video: '3-nVBPrmsC4', name: 'MetaFarms', when: 'Xctuality', role: 'Move from Unreal Engine 4.27 to 5, gameplay in C++, Android and iOS test builds.', film: 'MetaFarms trailer, 2022, by the co-founder of Xctuality', site: 'https://xctuality.com', link: 'Xctuality website' },
   { video: 'Q4kNVen-4tU', name: 'StrayShot', when: '2024, iBLOXX Studios', role: 'Battle Royale and Team Deathmatch modes, and the database design for inventory and progress.', film: 'Official “Urban Ruins” teaser by StrayShot', site: 'https://www.strayshot.game' },
   { video: 'HJhwfn1ZuLo', name: 'MyWhoosh', when: '2020 to 2023, Avrioc', role: 'Live data, communication between server and game, and several languages.', film: 'Official “Arabia World” film by MyWhoosh', site: 'https://mywhoosh.com' },
-  // Wasim's part and dates are not confirmed yet, so only facts about the game are stated.
-  { video: 'Z02uj7-P8pI', name: 'Wiz Khalifa’s Weed Farm', when: 'Released 2017, Metamoki', role: 'Mobile farming and management game with the musician Wiz Khalifa.', film: 'Official trailer by Wiz Khalifa, 2019', site: 'https://apps.apple.com/us/app/wiz-khalifas-weed-farm/id1207493846', link: 'Weed Farm on the App Store' },
+  { video: 'Z02uj7-P8pI', name: 'Wiz Khalifa’s Weed Farm', when: '2017 to 2019, Big Wolf Games', role: 'Gameplay programming in Unity. The game is published by Metamoki.', film: 'Official trailer by Wiz Khalifa, 2019', site: 'https://apps.apple.com/us/app/wiz-khalifas-weed-farm/id1207493846', link: 'Weed Farm on the App Store' },
 ];

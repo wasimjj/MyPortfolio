@@ -107,9 +107,15 @@ export const homeBody = ({ SITE, QUOTES }) => `<section class="hero" id="top"><d
 </div></section>
 
 <section class="lead-by" id="experience"><div class="w">
-  <div class="who"><h2>You work directly with the engineer who builds it</h2><p>${SITE.name} leads every project: a senior software engineer with 12+ years of experience, much of it in software that many people use at the same moment. That work taught us to plan for failure first, and it is how we build AI systems today.</p><p class="actions"><a class="btn small ghost" href="${SITE.linkedin}">LinkedIn profile</a><a class="btn small ghost" href="${SITE.github}">GitHub</a></p></div>
-  <ol class="jobs" aria-label="Professional experience">${EXPERIENCE.map(([when, where, what, link]) => `<li><span>${when}</span><div><b>${where}</b><p>${what}${link ? `. <a href="${link[1]}">${link[0]}</a>` : ''}</p></div></li>`).join('')}</ol>
+  <header class="who"><h2>You work directly with the engineer who builds it</h2><div><p>${SITE.name} leads every project: a senior software engineer with 12+ years of experience, much of it in software that many people use at the same moment. That work taught us to plan for failure first, and it is how we build AI systems today.</p><p class="actions"><a class="btn small ghost" href="${SITE.linkedin}">LinkedIn profile</a><a class="btn small ghost" href="${SITE.github}">GitHub</a></p></div></header>
+  <h3 class="jobs-title">Experience in companies</h3>
+  <ol class="jobs">${EXPERIENCE.map((e) => `<li><p class="j-when">${e.when}</p><div><h4>${e.where}</h4><p class="j-place">${e.place}</p></div><div><p>${e.did}</p>${e.link ? `<a href="${e.link[1]}">${e.link[0]}</a>` : ''}</div><ul class="chips" aria-label="Technologies">${li(e.tech)}</ul></li>`).join('')}</ol>
   <div class="recs"><h3>Professional recommendations</h3><div>${[QUOTES[1], QUOTES[0]].map(([t, n, role]) => `<figure><blockquote>“${t}”</blockquote><figcaption>${n}, ${role}. Former colleague, <a href="${SITE.linkedin}">LinkedIn</a>, January 2022</figcaption></figure>`).join('')}</div></div>
+</div></section>
+
+<section class="technology" id="stack"><div class="w">
+  <header class="shead"><h2>The whole stack, not only the prompt</h2><p>An AI model is one part. The interface, rules, data, access and hosting around it decide whether it is useful in a business.</p></header>
+  ${stack()}
 </div></section>
 
 <section class="titles-box" id="studios"><div class="w">
